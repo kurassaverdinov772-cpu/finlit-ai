@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinLit AI — Финансовая грамотность</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-light:#F0D98A;--gold-dark:#8B6914;
+  --navy:#0D1B2A;--navy-mid:#1A2F45;--navy-light:#243B55;
+  --cream:#FAF7F0;--cream-dark:#F0EBE0;
+  --green:#2A7A4B;--green-light:#E8F5EE;
+  --red:#C0392B;--red-light:#FDEDEC;
+  --text-main:#1A1A2E;--text-muted:#6B7280;
+  --bg:#FAF7F0;--surface:#FFFFFF;
+  --border:#E8E0D0;
+  --radius:12px;--radius-lg:20px;
+}
+
+/* Изменения для центрирования макета */
+body {
+  font-family:'DM Sans',sans-serif;
+  background:#EAE6DA; /* Более темный фон вне приложения для контраста */
+  color:var(--text-main);
+  min-height:100vh;
+  display: flex;
+  justify-content: center;
+}
+
+/* Главный контейнер приложения, центрирующий контент */
+.app-container {
+  width: 100%;
+  max-width: 800px;
+  background: var(--bg);
+  min-height: 100vh;
+  box-shadow: 0 0 40px rgba(0,0,0,0.05);
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* VECTOR ICON HELPERS */
+.icon-inline{width:14px;height:14px;display:inline-block;vertical-align:-2px;flex-shrink:0}
+.icon-star{width:15px;height:15px;display:inline-block;vertical-align:-3px;color:var(--gold)}
+.star-rating{display:inline-flex;gap:2px}
+.icon-gm{width:30px;height:30px;display:block;margin:0 auto 8px;color:var(--gold-dark)}
+.icon-dot{width:10px;height:10px;display:inline-block;vertical-align:1px;margin-right:4px}
+.icon-dot.risk-low{color:var(--green)}
+.icon-dot.risk-high{color:var(--red)}
+.combo-flash{display:flex;align-items:center;justify-content:center;gap:8px}
+.combo-flash .icon-inline{width:22px;height:22px}
+.result-trophy svg{width:64px;height:64px;color:var(--gold-dark)}
+.result-stars{display:flex;align-items:center;justify-content:center;gap:6px}
+.result-stars .icon-star{width:26px;height:26px}
+.toast{display:flex;align-items:center;justify-content:center;gap:8px}
+.toast .icon-inline{width:15px;height:15px}
+
+/* NAV */
+.nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.3rem;font-weight:700;letter-spacing:0.5px;cursor:pointer}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{background:none;border:none;color:rgba(255,255,255,0.55);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:8px 16px;border-radius:8px;cursor:pointer;transition:all 0.2s}
+.nav-tab:hover{color:#fff;background:rgba(255,255,255,0.08)}
+.nav-tab.active{color:var(--gold);background:rgba(201,168,76,0.15)}
+.nav-user{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--navy);cursor:pointer;transition:transform 0.2s;position:relative}
+.nav-user:hover{transform:scale(1.1)}
+.nav-user-menu{position:absolute;top:46px;right:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 0;min-width:180px;box-shadow:0 8px 24px rgba(0,0,0,0.12);display:none;z-index:200}
+.nav-user-menu.open{display:block}
+.nav-user-menu-item{padding:10px 16px;font-size:13px;color:var(--text-main);cursor:pointer;transition:background 0.15s}
+.nav-user-menu-item:hover{background:var(--cream-dark)}
+.nav-user-menu-divider{height:1px;background:var(--border);margin:4px 0}
+
+/* SCREENS */
+.screen{display:none;animation:fadeIn 0.3s ease; flex: 1;}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== LANDING PAGE ===== */
+.landing{background:var(--bg)}
+.landing-hero{background:linear-gradient(150deg,var(--navy) 0%,#0f2540 50%,#1a3a5c 100%);min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 2rem;position:relative;overflow:hidden}
+.landing-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.12),transparent 70%);pointer-events:none}
+.landing-hero::after{content:'';position:absolute;bottom:-100px;left:-50px;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.08),transparent 70%);pointer-events:none}
+.landing-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:1.5rem}
+.landing-headline{font-family:'Playfair Display',serif;color:#fff;font-size:clamp(2rem,6vw,3.2rem);font-weight:700;line-height:1.2;margin-bottom:1.2rem;max-width:600px}
+.landing-headline span{color:var(--gold-light)}
+.landing-sub{font-size:1rem;color:rgba(255,255,255,0.65);line-height:1.7;max-width:500px;margin-bottom:2.5rem}
+.landing-cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy);border:none;border-radius:10px;padding:13px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,0.35)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:13px 24px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.btn-secondary:hover{background:rgba(255,255,255,0.14)}
+.landing-stats-row{display:flex;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap}
+.landing-stat{text-align:center}
+.landing-stat-val{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold-light);display:block}
+.landing-stat-label{font-size:12px;color:rgba(255,255,255,0.5)}
+
+/* FEATURES SECTION */
+.landing-section{padding:4rem 2rem}
+.section-eyebrow{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:0.75rem}
+.section-heading{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2rem);font-weight:600;color:var(--text-main);margin-bottom:1rem;max-width:540px}
+.section-desc{font-size:14px;color:var(--text-muted);line-height:1.7;max-width:520px;margin-bottom:2.5rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;transition:all 0.2s}
+.feature-card:hover{border-color:var(--gold);box-shadow:0 8px 24px rgba(201,168,76,0.1);transform:translateY(-2px)}
+.feature-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+.feature-title{font-weight:600;font-size:15px;color:var(--text-main);margin-bottom:6px}
+.feature-text{font-size:13px;color:var(--text-muted);line-height:1.65}
+
+/* HOW IT WORKS */
+.how-section{background:var(--navy);padding:4rem 2rem}
+.how-section .section-eyebrow{color:var(--gold)}
+.how-section .section-heading{color:#fff}
+.how-section .section-desc{color:rgba(255,255,255,0.55)}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:1rem}
+.step-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-lg);padding:1.5rem;position:relative}
+.step-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:rgba(201,168,76,0.25);line-height:1;margin-bottom:8px}
+.step-title{font-weight:600;color:#fff;font-size:14px;margin-bottom:6px}
+.step-text{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6}
+
+/* TESTIMONIALS */
+.reviews-section{padding:4rem 2rem;background:var(--cream-dark)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:2rem}
+.review-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem}
+.review-stars{color:var(--gold);font-size:1rem;margin-bottom:10px;letter-spacing:2px}
+.review-text{font-size:13px;color:var(--text-main);line-height:1.7;margin-bottom:1rem;font-style:italic}
+.review-author{display:flex;align-items:center;gap:10px}
+.review-avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--navy);flex-shrink:0}
+.review-name{font-size:13px;font-weight:600;color:var(--text-main)}
+.review-role{font-size:11px;color:var(--text-muted)}
+
+/* CTA STRIP */
+.cta-strip{background:linear-gradient(135deg,var(--navy) 0%,#1a3a5c 100%);padding:3.5rem 2rem;text-align:center}
+.cta-strip h2{font-family:'Playfair Display',serif;color:#fff;font-size:1.8rem;margin-bottom:0.75rem}
+.cta-strip p{color:rgba(255,255,255,0.6);font-size:14px;margin-bottom:1.5rem}
+
+/* LOGIN MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(13,27,42,0.7);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius-lg);padding:2rem;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,0.2);position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted);line-height:1}
+.modal-logo{font-family:'Playfair Display',serif;color:var(--navy);font-size:1.4rem;font-weight:700;margin-bottom:4px}
+.modal-sub{font-size:13px;color:var(--text-muted);margin-bottom:1.5rem}
+.form-group{margin-bottom:1rem}
+.form-label{font-size:12px;font-weight:600;color:var(--text-muted);letter-spacing:0.5px;text-transform:uppercase;display:block;margin-bottom:6px}
+.form-input{width:100%;border:1.5px solid var(--border);border-radius:var(--radius);padding:11px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text-main);background:var(--bg);outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--gold)}
+.form-btn{width:100%;background:var(--navy);color:var(--gold);border:none;border-radius:var(--radius);padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px;transition:all 0.2s}
+.form-btn:hover{background:var(--gold);color:var(--navy)}
+.form-toggle{text-align:center;margin-top:1rem;font-size:13px;color:var(--text-muted)}
+.form-toggle span{color:var(--gold-dark);cursor:pointer;font-weight:600}
+.form-toggle span:hover{text-decoration:underline}
+.form-error{background:var(--red-light);color:var(--red);border-radius:8px;padding:10px 12px;font-size:12px;margin-bottom:12px;display:none}
+.form-error.show{display:block}
+
+/* PROFILE SCREEN */
+.profile-hero{background:linear-gradient(135deg,var(--navy),var(--navy-mid));padding:2.5rem 2rem;text-align:center;position:relative}
+.profile-avatar-big{width:72px;height:72px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;color:var(--navy);margin:0 auto 12px;border:3px solid rgba(255,255,255,0.15)}
+.profile-name-big{font-family:'Playfair Display',serif;color:#fff;font-size:1.4rem;font-weight:600}
+.profile-email{font-size:13px;color:rgba(255,255,255,0.55);margin-top:4px;margin-bottom:1.2rem}
+.profile-body{padding:1.5rem 2rem}
+.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.2rem;margin-bottom:1rem}
+.profile-card-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:1rem}
+.profile-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:0}
+.profile-stat{text-align:center}
+.profile-stat-val{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--navy)}
+.profile-stat-label{font-size:11px;color:var(--text-muted);margin-top:2px}
+.profile-action{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s}
+.profile-action:last-child{border-bottom:none}
+.profile-action-icon{font-size:1.1rem;width:32px;text-align:center}
+.profile-action-text{flex:1;font-size:14px;color:var(--text-main)}
+.profile-action-arrow{color:var(--text-muted)}
+.logout-btn{width:100%;background:var(--red-light);color:var(--red);border:1px solid rgba(192,57,43,0.2);border-radius:var(--radius);padding:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:1rem;transition:all 0.2s}
+.logout-btn:hover{background:var(--red);color:#fff}
+
+/* DASHBOARD */
+.dash-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 60%,#1e3a5f 100%);padding:2.5rem 2rem 2rem;position:relative;overflow:hidden}
+.dash-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(201,168,76,0.08);pointer-events:none}
+.dash-hero::after{content:'';position:absolute;bottom:-60px;left:30%;width:280px;height:280px;border-radius:50%;background:rgba(201,168,76,0.05);pointer-events:none}
+.dash-greeting{color:rgba(255,255,255,0.65);font-size:13px;font-weight:400;margin-bottom:4px}
+.dash-name{font-family:'Playfair Display',serif;color:#fff;font-size:1.6rem;font-weight:600;margin-bottom:1.5rem}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:1rem;backdrop-filter:blur(4px)}
+.stat-val{font-size:1.5rem;font-weight:600;color:var(--gold-light);margin-bottom:2px}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.5);font-weight:400}
+.dash-body{padding:1.5rem 2rem}
+.section-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--text-main);margin-bottom:1rem}
+.progress-bar-bg{background:var(--cream-dark);border-radius:100px;height:7px;overflow:hidden;margin-top:6px}
+.progress-bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--gold-dark),var(--gold));transition:width 0.6s ease}
+.modules-grid{display:flex;flex-direction:column;gap:10px}
+.module-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:1rem}
+.module-card:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(201,168,76,0.1);transform:translateY(-1px)}
+.module-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.module-info{flex:1}
+.module-title{font-weight:500;font-size:14px;color:var(--text-main);margin-bottom:3px}
+.module-meta{font-size:12px;color:var(--text-muted)}
+.module-badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px}
+.badge-done{background:var(--green-light);color:var(--green)}
+.badge-progress{background:#FEF3C7;color:#92400E}
+.badge-new{background:var(--cream-dark);color:var(--text-muted)}
+.continue-card{background:var(--navy);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.5rem;cursor:pointer;transition:transform 0.2s}
+.continue-card:hover{transform:translateY(-2px)}
+.continue-label{font-size:11px;color:var(--gold);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.continue-title{font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;font-weight:600;margin-bottom:12px}
+.continue-btn{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* LEARN */
+.learn-header{background:var(--navy);padding:1.5rem 2rem;color:#fff}
+.back-btn{background:none;border:none;color:rgba(255,255,255,0.6);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:1rem;padding:0;display:flex;align-items:center;gap:6px}
+.learn-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:600}
+.learn-sub{font-size:13px;color:rgba(255,255,255,0.55);margin-top:4px}
+.topics-list{padding:1.5rem 2rem;display:flex;flex-direction:column;gap:8px}
+.topic-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:12px}
+.topic-item:hover{border-color:var(--gold);transform:translateX(4px)}
+.topic-num{width:28px;height:28px;border-radius:50%;background:var(--cream-dark);font-size:12px;font-weight:600;color:var(--text-muted);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.topic-num.done{background:var(--green);color:#fff}
+.topic-text{flex:1;font-size:14px;color:var(--text-main)}
+.topic-arrow{color:var(--text-muted);font-size:16px}
+
+/* LESSON */
+.lesson-header{background:var(--navy);padding:1.5rem 2rem}
+.lesson-body{padding:1.5rem 2rem; margin: 0 auto; width: 100%; max-width: 680px;}
+.lesson-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.2rem}
+.lesson-card h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--text-main);margin-bottom:0.8rem}
+.lesson-card p{font-size:14px;line-height:1.7;color:var(--text-muted)}
+.highlight-box{background:linear-gradient(135deg,#FDF6E3,#FAF0C8);border-left:3px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;padding:1rem 1.2rem;margin-bottom:1.2rem}
+.highlight-box p{font-size:13px;color:#7A5C00;line-height:1.6}
+.formula-box{background:var(--navy);border-radius:var(--radius);padding:1rem 1.5rem;text-align:center;margin-bottom:1.2rem}
+.formula-box p{font-family:'Playfair Display',serif;color:var(--gold-light);font-size:1.1rem}
+.take-quiz-btn{width:100%;background:var(--navy);color:var(--gold);border:2px solid var(--gold);border-radius:var(--radius);padding:14px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;margin-top:8px}
+.take-quiz-btn:hover{background:var(--gold);color:var(--navy)}
+
+/* QUIZ — GAME STYLES */
+.quiz-body{padding:1rem 1.2rem; margin: 0 auto; width: 100%; max-width: 640px;}
+.quiz-progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem}
+.quiz-progress-text{font-size:13px;color:var(--text-muted)}
+
+/* Game mode selector */
+.game-mode-screen{padding:1.5rem 1.2rem}
+.game-mode-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--text-main);margin-bottom:0.4rem}
+.game-mode-sub{font-size:13px;color:var(--text-muted);margin-bottom:1.4rem}
+.game-modes-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game-mode-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);padding:1.2rem;cursor:pointer;transition:all 0.22s;text-align:center;position:relative;overflow:hidden}
+.game-mode-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,0.0),rgba(201,168,76,0.08));opacity:0;transition:opacity 0.2s}
+.game-mode-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 24px rgba(201,168,76,0.15)}
+.game-mode-card:hover::before{opacity:1}
+.game-mode-card.locked{opacity:0.45;cursor:not-allowed;filter:grayscale(0.6)}
+.game-mode-card.locked:hover{transform:none;border-color:var(--border);box-shadow:none}
+.gm-emoji{font-size:2.2rem;display:block;margin-bottom:8px}
+.gm-title{font-weight:700;font-size:14px;color:var(--text-main);margin-bottom:3px}
+.gm-desc{font-size:11px;color:var(--text-muted);line-height:1.4}
+.gm-badge{position:absolute;top:8px;right:8px;background:var(--gold);color:var(--navy);font-size:9px;font-weight:700;padding:2px 7px;border-radius:100px;letter-spacing:0.5px;display:inline-flex;align-items:center;gap:3px}
+
+/* Timer bar */
+.timer-row{display:flex;align-items:center;gap:10px;margin-bottom:0.9rem}
+.timer-bar-bg{flex:1;height:8px;background:var(--cream-dark);border-radius:100px;overflow:hidden}
+.timer-bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--green),var(--gold));transition:width 1s linear}
+.timer-bar-fill.warn{background:linear-gradient(90deg,#e67e22,var(--red))}
+.timer-label{font-size:13px;font-weight:700;color:var(--text-muted);min-width:28px;text-align:right}
+.timer-label.warn{color:var(--red)}
+.bonus-badge{background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;opacity:0;transform:translateY(-6px);transition:all 0.4s;display:inline-flex;align-items:center;gap:3px}
+.bonus-badge.show{opacity:1;transform:translateY(0)}
+
+/* Classic Q card */
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem;margin-bottom:1rem}
+.q-text{font-family:'Playfair Display',serif;font-size:1rem;color:var(--text-main);margin-bottom:1.2rem;line-height:1.55}
+.option{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:all 0.18s;margin-bottom:8px;font-size:14px;color:var(--text-main);background:var(--surface)}
+.option:hover{border-color:var(--gold);background:#FFFBF0;transform:translateX(3px)}
+.option.selected{border-color:var(--gold);background:#FFFBF0;color:var(--navy);font-weight:500}
+.option.correct{border-color:var(--green);background:var(--green-light);color:var(--green);font-weight:500;animation:popCorrect 0.4s ease}
+.option.wrong{border-color:var(--red);background:var(--red-light);color:var(--red);animation:shake 0.4s ease}
+@keyframes popCorrect{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}60%{transform:translateX(4px)}}
+.option-letter{width:26px;height:26px;border-radius:50%;background:var(--cream-dark);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--text-muted);transition:all 0.2s}
+.option.selected .option-letter{background:var(--gold);color:var(--navy)}
+.option.correct .option-letter{background:var(--green);color:#fff}
+.option.wrong .option-letter{background:var(--red);color:#fff}
+.explanation{background:#F0F7FF;border-radius:var(--radius);padding:1rem;margin-top:6px;font-size:13px;color:#1A4A7A;line-height:1.6;display:none;border-left:3px solid #4A90D9}
+.explanation.show{display:block;animation:fadeIn 0.3s ease}
+.quiz-btn{width:100%;border:none;border-radius:var(--radius);padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;margin-top:6px}
+.quiz-btn.primary{background:var(--gold);color:var(--navy)}
+.quiz-btn.primary:hover{background:var(--gold-dark);color:#fff;transform:translateY(-1px)}
+.quiz-btn.secondary{background:var(--surface);border:1px solid var(--border);color:var(--text-main)}
+
+/* DRAG MATCH game */
+.match-game{margin-bottom:1rem}
+.match-instructions{font-size:12px;color:var(--text-muted);margin-bottom:1rem;padding:8px 12px;background:var(--cream-dark);border-radius:var(--radius);text-align:center}
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match-col-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:8px;text-align:center}
+.match-term{background:var(--navy);color:#fff;border-radius:var(--radius);padding:10px 12px;font-size:13px;font-weight:500;margin-bottom:8px;cursor:grab;user-select:none;transition:all 0.2s;border:2px solid transparent;text-align:center;line-height:1.3}
+.match-term:active{cursor:grabbing;transform:scale(0.97)}
+.match-term.dragging{opacity:0.5;border-color:var(--gold)}
+.match-term.matched-ok{background:var(--green);border-color:var(--green);cursor:default}
+.match-term.matched-wrong{background:var(--red);border-color:var(--red)}
+.match-def{background:var(--surface);border:2px dashed var(--border);border-radius:var(--radius);padding:10px 12px;font-size:12px;color:var(--text-muted);margin-bottom:8px;min-height:56px;transition:all 0.2s;text-align:center;display:flex;align-items:center;justify-content:center;line-height:1.35}
+.match-def.drag-over{border-color:var(--gold);background:#FFFBF0}
+.match-def.filled-ok{border-color:var(--green);background:var(--green-light);color:var(--green);font-weight:600}
+.match-def.filled-wrong{border-color:var(--red);background:var(--red-light);color:var(--red)}
+
+/* SLIDER game */
+.slider-game{margin-bottom:1rem}
+.slider-q{font-family:'Playfair Display',serif;font-size:1rem;color:var(--text-main);margin-bottom:1rem;line-height:1.5}
+.slider-track-wrap{padding:0.5rem 0 1.5rem}
+.slider-input{width:100%;-webkit-appearance:none;height:6px;border-radius:100px;background:var(--cream-dark);outline:none}
+.slider-input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--gold);cursor:pointer;border:3px solid var(--navy);box-shadow:0 2px 8px rgba(0,0,0,0.2);transition:transform 0.15s}
+.slider-input::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.slider-marks{display:flex;justify-content:space-between;margin-top:6px}
+.slider-mark{font-size:11px;color:var(--text-muted)}
+.slider-val-display{text-align:center;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);margin:0.5rem 0}
+.slider-val-unit{font-size:14px;font-weight:400;color:var(--text-muted);margin-left:4px}
+.slider-check-btn{width:100%;background:var(--navy);color:var(--gold);border:none;border-radius:var(--radius);padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;margin-top:8px}
+.slider-check-btn:hover{background:var(--gold);color:var(--navy)}
+.slider-feedback{text-align:center;padding:1rem;border-radius:var(--radius);font-size:14px;font-weight:600;margin-top:8px;display:none}
+.slider-feedback.ok{background:var(--green-light);color:var(--green);display:block}
+.slider-feedback.wrong{background:var(--red-light);color:var(--red);display:block}
+
+/* SORTER game */
+.sorter-game{margin-bottom:1rem}
+.sorter-q{font-family:'Playfair Display',serif;font-size:1rem;color:var(--text-main);margin-bottom:0.8rem;line-height:1.5}
+.sorter-categories{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sorter-bucket{border:2px dashed var(--border);border-radius:var(--radius-lg);padding:10px;min-height:100px;transition:all 0.2s}
+.sorter-bucket.drag-over{border-color:var(--gold);background:#FFFBF0}
+.sorter-bucket-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);text-align:center;margin-bottom:8px}
+.sorter-items-pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sorter-item{background:var(--navy);color:#fff;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:500;cursor:grab;user-select:none;transition:all 0.15s}
+.sorter-item:active{cursor:grabbing;opacity:0.6}
+.sorter-item.in-bucket{font-size:11px;padding:5px 9px;margin-bottom:4px;display:inline-block}
+.sorter-item.correct-bucket{background:var(--green)}
+.sorter-item.wrong-bucket{background:var(--red)}
+.sorter-check-btn{width:100%;background:var(--navy);color:var(--gold);border:none;border-radius:var(--radius);padding:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.sorter-check-btn:hover{background:var(--gold);color:var(--navy)}
+
+/* RESULT card */
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center;position:relative;overflow:hidden}
+.result-trophy{font-size:4rem;display:block;margin-bottom:0.5rem;animation:trophyBounce 0.6s ease}
+@keyframes trophyBounce{0%{transform:scale(0.3) rotate(-10deg);opacity:0}60%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.result-score{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;color:var(--navy);margin-bottom:2px}
+.result-label{font-size:14px;color:var(--text-muted);margin-bottom:0.8rem}
+.result-stars{font-size:2rem;letter-spacing:6px;margin-bottom:1rem}
+.result-bonus{font-size:13px;font-weight:700;color:var(--gold-dark);background:#FFF9E8;border-radius:var(--radius);padding:8px 14px;display:inline-block;margin-bottom:1rem}
+.result-msg{font-size:14px;color:var(--text-main);margin-bottom:1.5rem;padding:1rem;background:var(--cream-dark);border-radius:var(--radius)}
+.confetti-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+
+/* Score combo display */
+.combo-flash{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:var(--gold);color:var(--navy);font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;padding:10px 24px;border-radius:100px;z-index:999;pointer-events:none;transition:all 0.15s}
+.combo-flash.show{transform:translate(-50%,-50%) scale(1);animation:comboAnim 0.8s ease forwards}
+@keyframes comboAnim{0%{transform:translate(-50%,-60%) scale(0.5);opacity:0}30%{transform:translate(-50%,-50%) scale(1.1);opacity:1}70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-40%) scale(0.8);opacity:0}}
+
+/* Streak indicator */
+.streak-row{display:flex;justify-content:center;gap:6px;margin-bottom:1rem}
+.streak-dot{width:16px;height:16px;border-radius:50%;background:var(--cream-dark);border:2px solid var(--border);transition:all 0.3s;position:relative}
+.streak-dot.active{background:var(--gold);border-color:var(--gold-dark);transform:scale(1.2)}
+.streak-dot.wrong{background:var(--red-light);border-color:var(--red)}
+
+/* CHAT */
+.chat-container{display:flex;flex-direction:column;height:calc(100vh - 60px)}
+.chat-header{background:var(--navy);padding:1rem 2rem;display:flex;align-items:center;gap:12px}
+.ai-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.chat-header-name{font-weight:500;color:#fff;font-size:14px}
+.chat-header-status{font-size:12px;color:var(--gold);display:flex;align-items:center;gap:4px}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+.messages{flex:1;overflow-y:auto;padding:1.5rem 2rem;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:78%;display:flex;flex-direction:column;gap:4px}
+.msg.user{align-self:flex-end;align-items:flex-end}
+.msg.ai{align-self:flex-start;align-items:flex-start}
+.msg-bubble{padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.6}
+.msg.user .msg-bubble{background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.msg.ai .msg-bubble{background:var(--surface);border:1px solid var(--border);color:var(--text-main);border-bottom-left-radius:4px}
+.msg-time{font-size:11px;color:var(--text-muted)}
+.chat-input-area{padding:1rem 2rem;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:10px;align-items:center}
+.chat-input{flex:1;border:1.5px solid var(--border);border-radius:100px;padding:10px 16px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text-main);background:var(--bg);outline:none;transition:border-color 0.2s}
+.chat-input:focus{border-color:var(--gold)}
+.send-btn{width:40px;height:40px;border-radius:50%;background:var(--navy);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s}
+.send-btn:hover{background:var(--gold)}
+.send-icon{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip-suggestions{display:flex;gap:8px;padding:0.75rem 2rem 0;overflow-x:auto;flex-wrap:wrap}
+.chip{background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:6px 14px;font-size:12px;color:var(--text-muted);cursor:pointer;white-space:nowrap;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.chip:hover{border-color:var(--gold);color:var(--gold-dark);background:#FFFBF0}
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:2px 0}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--text-muted);animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:0.2s}
+.dot:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:0.4}40%{transform:translateY(-6px);opacity:1}}
+.ai-thinking{font-size:11px;color:var(--gold);margin-top:4px;font-style:italic}
+
+/* PROGRESS SCREEN */
+.progress-body{padding:1.5rem 2rem}
+.prog-section{margin-bottom:2rem}
+.achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.achievement{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;text-align:center;transition:all 0.2s}
+.achievement:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ach-icon{font-size:1.8rem;margin-bottom:6px}
+.ach-title{font-size:12px;font-weight:500;color:var(--text-main);margin-bottom:2px}
+.ach-desc{font-size:11px;color:var(--text-muted)}
+.achievement.locked{opacity:0.45;filter:grayscale(1)}
+
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--gold);opacity:0.85;transition:height 0.6s ease;min-height:4px}
+.bar-label{font-size:10px;color:var(--text-muted)}
+.module-prog-item{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mpi-icon{font-size:1.2rem;width:32px;text-align:center}
+.mpi-info{flex:1}
+.mpi-title{font-size:13px;font-weight:500;margin-bottom:4px}
+.mpi-bar{background:var(--cream-dark);border-radius:100px;height:6px;overflow:hidden}
+.mpi-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--gold-dark),var(--gold))}
+.mpi-pct{font-size:12px;color:var(--text-muted);min-width:32px;text-align:right}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:100px;font-size:13px;font-weight:500;z-index:1000;transition:transform 0.3s ease;border:1px solid rgba(201,168,76,0.3)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.gold{background:var(--gold);color:var(--navy)}
+
+
+</style>
+</head>
+<body>
+
+<!-- Главный контейнер для центрирования макета -->
+<div class="app-container">
+
+  <!-- TOP NAV -->
+  <div class="nav">
+    <div class="nav-logo" onclick="goHome()">FinLit AI</div>
+    <div class="nav-tabs" id="nav-tabs" style="display:none">
+      <button class="nav-tab" onclick="showScreen('dashboard')">Кабинет</button>
+      <button class="nav-tab" onclick="showScreen('learn')">Обучение</button>
+      <button class="nav-tab" onclick="showScreen('chat')">ИИ-Ассистент</button>
+      <button class="nav-tab" onclick="showScreen('progress')">Прогресс</button>
+    </div>
+    <div style="position:relative">
+      <div class="nav-user" id="nav-user-btn" onclick="toggleUserMenu()">?</div>
+      <div class="nav-user-menu" id="user-menu">
+        <div class="nav-user-menu-item" id="menu-profile" onclick="showScreen('profile');closeUserMenu()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;vertical-align:middle"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Профиль</div>
+        <div class="nav-user-menu-item" id="menu-settings" onclick="closeUserMenu()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;vertical-align:middle"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Настройки</div>
+        <div class="nav-user-menu-divider"></div>
+        <div class="nav-user-menu-item" id="menu-logout" onclick="logout();closeUserMenu()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;vertical-align:middle"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Выйти</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANDING -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing">
+      <!-- HERO -->
+      <div class="landing-hero">
+        <div class="landing-badge"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg> Финансовая грамотность нового поколения</div>
+        <h1 class="landing-headline">Управляйте деньгами<br><span>как профессионал</span></h1>
+        <p class="landing-sub">FinLit AI — образовательная платформа, которая помогает казахстанцам разобраться в личных финансах, инвестициях и банковских продуктах. 12 модулей, 250+ тем, сложные практические тесты и умный ИИ-ассистент.</p>
+        <div class="landing-cta-row">
+          <button class="btn-primary" onclick="openLogin()">Начать обучение <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          <button class="btn-secondary" onclick="scrollToFeatures()">Узнать подробнее</button>
+        </div>
+        <div class="landing-stats-row">
+          <div class="landing-stat"><span class="landing-stat-val">12</span><span class="landing-stat-label">модулей</span></div>
+          <div class="landing-stat"><span class="landing-stat-val">250+</span><span class="landing-stat-label">тем</span></div>
+          <div class="landing-stat"><span class="landing-stat-val">ИИ</span><span class="landing-stat-label">ассистент</span></div>
+          <div class="landing-stat"><span class="landing-stat-val">0 ₸</span><span class="landing-stat-label">бесплатно</span></div>
+        </div>
+      </div>
+
+      <!-- FEATURES -->
+      <div class="landing-section" id="features-section">
+        <div class="section-eyebrow">Что вас ждёт</div>
+        <h2 class="section-heading">Всё необходимое для финансовой независимости</h2>
+        <p class="section-desc">Платформа создана специально для жителей Казахстана — с актуальными примерами, тенге и реальными продуктами казахстанских банков.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon" style="background:#FEF9E7">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+            </div>
+            <div class="feature-title">12 структурированных модулей</div>
+            <div class="feature-text">От основ личного бюджета до налоговой оптимизации — пошагово и без воды. Каждый модуль занимает 30–60 минут.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="background:#EEF2FF">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5c0 2.1-1.3 3.9-3.1 4.7L21 19H3l7.1-7.3A5 5 0 0 1 7 7a5 5 0 0 1 5-5z"/><circle cx="12" cy="7" r="1.5" fill="#4338CA" stroke="none"/></svg>
+            </div>
+            <div class="feature-title">ИИ-ассистент на базе Claude</div>
+            <div class="feature-text">Задайте любой вопрос о финансах — получите развёрнутый ответ с учётом казахстанских реалий. Доступен 24/7.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="background:#F0FDF4">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="feature-title">Отслеживайте прогресс</div>
+            <div class="feature-text">Видите сколько модулей пройдено, какие темы уже освоены и сколько тестов сдано. Мотивирует двигаться вперёд.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="background:#FDF2F8">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9D174D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="feature-title">Тесты и достижения</div>
+            <div class="feature-text">После каждой темы — короткий тест. Зарабатывайте баллы и открывайте достижения по мере продвижения.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <div class="how-section">
+        <div class="section-eyebrow">Как это работает</div>
+        <h2 class="section-heading">Три шага к финансовой грамотности</h2>
+        <p class="section-desc">Зарегистрируйтесь и начните учиться прямо сейчас — никаких скачиваний и подписок.</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-title">Создайте аккаунт</div>
+            <div class="step-text">Простая регистрация за 30 секунд. Ваш прогресс сохраняется автоматически.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-title">Изучайте модули</div>
+            <div class="step-text">Читайте уроки, проходите тесты и задавайте вопросы ИИ-ассистенту в любое время.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-title">Применяйте знания</div>
+            <div class="step-text">Используйте полученные знания в реальной жизни: бюджет, вклады, инвестиции.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div class="reviews-section">
+        <div class="section-eyebrow">Отзывы</div>
+        <h2 class="section-heading">Что говорят наши пользователи</h2>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="star-rating"><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="review-text">Наконец-то понял разницу между ETF и ПИФом! Объяснения простые, без лишней терминологии. ИИ-ассистент ответил на все мои вопросы про ЕНПФ.</div>
+            <div class="review-author">
+              <div class="review-avatar">АС</div>
+              <div><div class="review-name">Асхат Сейтов</div><div class="review-role">Алматы · Инженер</div></div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="star-rating"><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="review-text">Прошла модуль по кредитам перед тем как брала ипотеку. Очень помогло — знала что спросить у менеджера банка и на что обратить внимание в договоре.</div>
+            <div class="review-author">
+              <div class="review-avatar">ДМ</div>
+              <div><div class="review-name">Динара Мусина</div><div class="review-role">Нур-Султан · Учитель</div></div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="star-rating"><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="review-text">Начал с модуля про бюджет — через месяц начал откладывать 20% зарплаты. Правило 50/30/20 реально работает. Жду новых модулей!</div>
+            <div class="review-author">
+              <div class="review-avatar">БК</div>
+              <div><div class="review-name">Берик Касымов</div><div class="review-role">Шымкент · Предприниматель</div></div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="star-rating"><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="review-text">Удобно что можно учиться в своём темпе. Прохожу по одному уроку в день во время обеда. За месяц уже 4 модуля позади!</div>
+            <div class="review-author">
+              <div class="review-avatar">ЗН</div>
+              <div><div class="review-name">Зарина Нурланова</div><div class="review-role">Алматы · Маркетолог</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA STRIP -->
+      <div class="cta-strip">
+        <h2>Готовы начать?</h2>
+        <p>Присоединяйтесь и начните путь к финансовой свободе уже сегодня.</p>
+        <button class="btn-primary" onclick="openLogin()">Зарегистрироваться бесплатно <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (кабинет) -->
+  <div class="screen" id="screen-dashboard">
+    <div class="dash-hero">
+      <div class="dash-greeting">Добро пожаловать обратно</div>
+      <div class="dash-name" id="dash-user-name">Пользователь</div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-val" id="stat-points">0</div><div class="stat-label">баллов</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-modules">0/12</div><div class="stat-label">модулей</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-streak">1</div><div class="stat-label">дней подряд</div></div>
+      </div>
+    </div>
+    <div class="dash-body">
+      <div class="continue-card" onclick="goToLesson()">
+        <div class="continue-label">Продолжить обучение</div>
+        <div class="continue-title">Как работает сложный процент</div>
+        <button class="continue-btn">Продолжить <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </div>
+      <div class="section-title">Все модули</div>
+      <div class="modules-grid" id="dash-modules-grid"></div>
+    </div>
+  </div>
+
+  <!-- LEARN: MODULE LIST -->
+  <div class="screen" id="screen-learn">
+    <div class="learn-header">
+      <button class="back-btn" onclick="showScreen('dashboard')"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Назад</button>
+      <div class="learn-title" id="learn-module-title">Банки и вклады</div>
+      <div class="learn-sub" id="learn-module-sub">6 тем · 45 минут</div>
+    </div>
+    <div class="topics-list" id="topics-list"></div>
+  </div>
+
+  <!-- LESSON -->
+  <div class="screen" id="screen-lesson">
+    <div class="lesson-header">
+      <button class="back-btn" onclick="showScreen('learn');setLearnModule(currentModule)" style="color:rgba(255,255,255,0.6);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;display:flex;align-items:center;gap:6px;"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Назад к темам</button>
+      <div class="learn-title" id="lesson-title" style="color:#fff;font-size:1.1rem">Сложный процент</div>
+    </div>
+    <div class="lesson-body" id="lesson-body">
+      <div class="lesson-card">
+        <h3>Что такое сложный процент?</h3>
+        <p>Сложный процент — это процент, начисляемый не только на первоначальную сумму вклада, но и на ранее начисленные проценты. Это позволяет вашим деньгам расти экспоненциально со временем.</p>
+      </div>
+      <div class="highlight-box">
+        <p>Альберт Эйнштейн называл сложный процент «восьмым чудом света». Тот, кто понимает его — зарабатывает, тот, кто не понимает — платит.</p>
+      </div>
+      <div class="formula-box">
+        <p>A = P × (1 + r/n)^(n×t)</p>
+      </div>
+      <div class="lesson-card">
+        <h3>Компоненты формулы</h3>
+        <p><strong>A</strong> — итоговая сумма с процентами<br>
+        <strong>P</strong> — начальная сумма (основной капитал)<br>
+        <strong>r</strong> — годовая процентная ставка (в долях)<br>
+        <strong>n</strong> — количество начислений в год<br>
+        <strong>t</strong> — время в годах</p>
+      </div>
+      <div class="lesson-card">
+        <h3>Пример: 100 000 тенге под 12% на 5 лет</h3>
+        <p>При ежемесячном начислении: A = 100 000 × (1 + 0.12/12)^(12×5) ≈ <strong>181 670 тенге</strong>. Ваши деньги выросли почти вдвое без дополнительных вложений!</p>
+      </div>
+      
+      <button class="take-quiz-btn" onclick="startQuiz()" style="display:inline-flex;align-items:center;justify-content:center;gap:8px">Пройти тест по теме <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="screen-quiz">
+    <div class="lesson-header">
+      <button class="back-btn" onclick="exitQuiz()" style="color:rgba(255,255,255,0.6);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;display:flex;align-items:center;gap:6px"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> К уроку</button>
+      <div class="learn-title" style="color:#fff;font-size:1.1rem" id="quiz-screen-title">Выбери режим</div>
+    </div>
+    <div class="quiz-body" id="quiz-body"></div>
+  </div>
+
+  <!-- combo flash overlay -->
+  <div class="combo-flash" id="combo-flash"></div>
+
+  <!-- CHAT -->
+  <div class="screen" id="screen-chat">
+    <div style="display:flex;flex-direction:column;height:calc(100vh - 60px)">
+      <div class="chat-header">
+        <div class="ai-avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="12" rx="2"/><path d="M12 3v4"/><circle cx="12" cy="3" r="1.5" fill="#fff" stroke="none"/><circle cx="9" cy="13" r="1.3" fill="#fff"/><circle cx="15" cy="13" r="1.3" fill="#fff"/><path d="M9 17h6"/></svg>
+        </div>
+        <div>
+          <div class="chat-header-name">FinBot — ИИ-Ассистент</div>
+          <div class="chat-header-status"><span class="status-dot"></span> Powered by Claude AI</div>
+        </div>
+      </div>
+      <div class="chip-suggestions">
+        <div class="chip" onclick="sendChip('Что такое диверсификация?')">Диверсификация</div>
+        <div class="chip" onclick="sendChip('Как начать инвестировать в Казахстане?')">Как инвестировать?</div>
+        <div class="chip" onclick="sendChip('Что такое инфляция и как от неё защититься?')">Инфляция</div>
+        <div class="chip" onclick="sendChip('Как составить личный бюджет?')">Личный бюджет</div>
+        <div class="chip" onclick="sendChip('Что такое ETF и как в них инвестировать?')">ETF</div>
+        <div class="chip" onclick="sendChip('Как работает ЕНПФ в Казахстане?')">ЕНПФ</div>
+      </div>
+      <div class="messages" id="chat-messages">
+        <div class="msg ai">
+          <div class="msg-bubble">Привет! Я FinBot — ваш персональный ИИ-ассистент по финансовой грамотности, работающий на базе Claude AI. Задайте мне любой вопрос о финансах — отвечаю подробно и с учётом казахстанских реалий.</div>
+          <div class="msg-time">Сейчас</div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input class="chat-input" id="chat-input" placeholder="Задайте вопрос по финансам..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="send-btn" onclick="sendMessage()">
+          <svg class="send-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="screen" id="screen-progress">
+    <div class="dash-hero">
+      <div class="dash-greeting">Ваша статистика</div>
+      <div class="dash-name">Прогресс обучения</div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-val" id="prog-points">0</div><div class="stat-label">всего баллов</div></div>
+        <div class="stat-card"><div class="stat-val" id="prog-pct">0%</div><div class="stat-label">пройдено</div></div>
+        <div class="stat-card"><div class="stat-val" id="prog-tests">0</div><div class="stat-label">тестов сдано</div></div>
+      </div>
+    </div>
+    <div class="progress-body">
+      <div class="prog-section">
+        <div class="section-title">Прогресс по модулям</div>
+        <div id="module-progress-list"></div>
+      </div>
+      <div class="prog-section">
+        <div class="section-title">Достижения</div>
+        <div class="achievement-grid" id="achievements-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="screen-profile">
+    <div class="profile-hero">
+      <button class="back-btn" onclick="showScreen('dashboard')" style="color:rgba(255,255,255,0.6);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;display:flex;align-items:center;gap:6px;margin-bottom:1rem"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Назад</button>
+      <div class="profile-avatar-big" id="profile-avatar-big">АС</div>
+      <div class="profile-name-big" id="profile-name-big">Пользователь</div>
+      <div class="profile-email" id="profile-email-display">user@example.com</div>
+    </div>
+    <div class="profile-body">
+      <div class="profile-card">
+        <div class="profile-card-title">Статистика</div>
+        <div class="profile-stat-row">
+          <div class="profile-stat"><div class="profile-stat-val" id="p-stat-points">0</div><div class="profile-stat-label">баллов</div></div>
+          <div class="profile-stat"><div class="profile-stat-val" id="p-stat-modules">0</div><div class="profile-stat-label">модулей</div></div>
+          <div class="profile-stat"><div class="profile-stat-val" id="p-stat-tests">0</div><div class="profile-stat-label">тестов</div></div>
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="profile-card-title">Настройки профиля</div>
+        <div class="profile-action" onclick="showToast('Скоро')">
+          <div class="profile-action-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <div class="profile-action-text">Изменить имя</div>
+          <div class="profile-action-arrow"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="profile-action" onclick="showToast('Скоро')">
+          <div class="profile-action-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <div class="profile-action-text">Уведомления</div>
+          <div class="profile-action-arrow"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="profile-action" onclick="showToast('Скоро')">
+          <div class="profile-action-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="profile-action-text">Сменить пароль</div>
+          <div class="profile-action-arrow"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">Выйти из аккаунта</button>
+    </div>
+  </div>
+
+</div> <!-- Конец app-container -->
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeLogin()"><svg class="icon-inline" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-logo">FinLit AI</div>
+    <div class="modal-sub" id="modal-sub">Войдите, чтобы начать обучение</div>
+    <div class="form-error" id="form-error"></div>
+    <div id="form-login">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" id="login-email" type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <input class="form-input" id="login-password" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="form-btn" onclick="doLogin()">Войти</button>
+      <div class="form-toggle">Нет аккаунта? <span onclick="switchToRegister()">Зарегистрироваться</span></div>
+    </div>
+    <div id="form-register" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Ваше имя</label>
+        <input class="form-input" id="reg-name" type="text" placeholder="Айгерим">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" id="reg-email" type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <input class="form-input" id="reg-password" type="password" placeholder="Минимум 6 символов" onkeydown="if(event.key==='Enter')doRegister()">
+      </div>
+      <button class="form-btn" onclick="doRegister()">Создать аккаунт</button>
+      <div class="form-toggle">Уже есть аккаунт? <span onclick="switchToLogin()">Войти</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- Оригинальный JavaScript (без изменений) -->
+<script>
+// ===== DATA =====
+const moduleIcons = {
+  budget: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>`,
+  bank: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>`,
+  invest: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`,
+  shield: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+  credit: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`,
+  tax: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>`,
+  lock: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+  family: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  rocket: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>`,
+  currency: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+  mobile: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+  plan: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+};
+
+const modules = [
+  {title:'Личный бюджет',sub:'22 темы · 140 минут',icon:'budget',bg:'#FEF9E7',
+   topics:['Что такое личный бюджет и зачем он нужен','Структура доходов: активные и пассивные','Классификация расходов: обязательные и переменные','Правило 50/30/20: как применять на практике','Метод конвертов: управление наличными','Нулевой бюджет: каждый тенге при деле','Финансовая подушка безопасности: размер и место хранения','Постановка SMART-финансовых целей','Психология денег: почему мы тратим больше, чем зарабатываем','Ловушки потребительского поведения','Инфляция личного бюджета и как её контролировать','Сезонные расходы: как планировать заранее','Непредвиденные расходы и резервный фонд','Автоматизация сбережений','Трекинг расходов: инструменты и приложения','Финансовые показатели здоровья бюджета','Бюджет при нестабильном доходе','Как сократить обязательные расходы','Пересмотр бюджета: как часто и как','Психологические блоки к сбережениям','Финансовая дисциплина и привычки','Бюджет как инструмент достижения свободы'],done:[]},
+  {title:'Банки и вклады',sub:'21 тема · 135 минут',icon:'bank',bg:'#EEF2FF',
+   topics:['Как работают коммерческие банки в Казахстане','Банковская лицензия и регулирование: роль АРРФР','Виды депозитов: срочные, до востребования, накопительные','Номинальная vs эффективная процентная ставка (ГЭСВ)','Капитализация процентов: ежемесячная, квартальная, годовая','Формула сложного процента и её практическое применение','Система гарантирования депозитов в Казахстане','Лимиты страхования: 20 млн тг для физических лиц','Депозиты в иностранной валюте: риски и преимущества','Онлайн-банкинг: Kaspi, Halyk, Freedom и другие','Сравнение депозитных предложений банков РК','Накопительный счёт vs срочный депозит','Депозит vs инфляция: реальная доходность','Акционные вклады и маркетинговые ловушки','Раннее расторжение депозита: последствия','Совместные депозиты и депозиты на детей','Депозитный портфель: диверсификация по банкам','Альтернативы депозитам: ноты НБРК, ГЦБ','Как правильно выбрать депозит','Открытие депозита онлайн: пошаговая инструкция','Налогообложение доходов по депозитам'],done:[]},
+  {title:'Инвестиции',sub:'24 темы · 160 минут',icon:'invest',bg:'#F0FDF4',
+   topics:['Зачем инвестировать: инфляция и альтернативная стоимость денег','Соотношение риска и доходности','Акции: что это такое и как на них зарабатывают','Облигации: купон, номинал, дюрация','ETF: структура, преимущества, ребалансировка','ПИФы в Казахстане: виды и управляющие компании','Диверсификация по классам активов','Диверсификация по географии','ЕНПФ: как работает и что с пенсионными накоплениями','Добровольные пенсионные взносы в Казахстане','Инвестиции через KASE: как открыть брокерский счёт','Индексное инвестирование vs активное управление','Стоимостное инвестирование: подход Грэма и Баффета','Дивидендные акции: стратегия и риски','Инвестиции в недвижимость в Казахстане','Золото и драгоценные металлы как актив','Криптовалюты: риски и регулирование в РК','Налоги на инвестиционный доход в Казахстане','Психология инвестора: страх и жадность','Инвестиционные горизонты и стратегии','Ошибки начинающего инвестора','Финансовые пирамиды: как распознать','Регуляторная база инвестиций в Казахстане','Составление первого инвестиционного портфеля'],done:[]},
+  {title:'Страхование',sub:'20 тем · 130 минут',icon:'shield',bg:'#FFF7ED',
+   topics:['Принцип страхования и страховой пул','Страховая премия, франшиза, страховая сумма','Обязательное страхование в Казахстане','ОСАГО: тарифы, КБМ, что покрывает','КАСКО: виды покрытия, тотал, угон','Страхование гражданской ответственности','Страхование жизни: рисковое и накопительное','Инвестиционное страхование жизни (ИСЖ): подводные камни','Медицинское страхование: ДМС в РК','ОСМС: обязательное медицинское страхование','Страхование имущества: квартира, дом, дача','Страхование от несчастных случаев','Страхование путешественников','Страхование бизнеса и ответственности','Как правильно читать страховой договор','Страховые исключения: что не покрывается','Порядок получения страховой выплаты','Споры со страховщиком: куда жаловаться','Рейтинг страховых компаний Казахстана','Как оптимизировать расходы на страховки'],done:[]},
+  {title:'Кредиты и займы',sub:'22 темы · 145 минут',icon:'credit',bg:'#FDF2F8',
+   topics:['Что такое кредит и кредитный договор','ГЭСВ: почему номинальная ставка обманчива','Аннуитетный vs дифференцированный платёж','Полная стоимость кредита (ПСК)','Кредитная история: ПКБ и ГКБ в Казахстане','Кредитный скоринг: как банки оценивают заёмщиков','Потребительский кредит: когда оправдан','Ипотека на первичном рынке: 7-20-25','Ипотека Баспана Хит и другие госпрограммы','Рефинансирование ипотеки: когда выгодно','Кредитная карта: грейс-период и ловушки','Кредит на авто: залог и страховки','Займы МФО: реальная стоимость','Реструктуризация и каникулы','Просрочка и её последствия','Коллекторы: права должника в РК','Банкротство физического лица в Казахстане','Как улучшить кредитную историю','Долговая нагрузка: безопасный порог','Консолидация долгов','Психология долга: как выбраться','Государственная поддержка при проблемных кредитах'],done:[]},
+  {title:'Налоги в Казахстане',sub:'21 тема · 140 минут',icon:'tax',bg:'#F0F4FF',
+   topics:['Налоговая система РК: обзор','ИПН для физических лиц: ставки и объект обложения','Налоговый вычет на ОПВ и ОСМС','Стандартный вычет: 14 МРП','Вычет на образование и медицину','Декларация об активах и обязательствах (ф.250)','Декларация ИПН (ф.240): кто сдаёт','Имущественный доход: продажа квартиры','Срок владения и освобождение от налога','Налог на имущество физических лиц','Земельный налог','Налог на транспортное средство','Налогообложение дивидендов и купонов','Налог на доход от аренды','ИП на упрощёнке: ставка 3%','ИП на патенте: кому подходит','Единый совокупный платёж (ЕСП)','КПН для ТОО','НДС: порог регистрации и ставка','Ответственность за неуплату налогов','Налоговый омбудсмен и апелляция'],done:[]},
+  {title:'Финансовая защита',sub:'20 тем · 130 минут',icon:'lock',bg:'#FFF0F0',
+   topics:['Типы финансового мошенничества','Финансовые пирамиды: схема Понци, признаки','Лжеброкеры: как распознать','Фишинг и социальная инженерия','Безопасность онлайн-платежей','Двухфакторная аутентификация','Мошенничество через WhatsApp и Telegram','Телефонное мошенничество: вишинг','SMS-мошенничество: смишинг','Кардинг и защита банковских карт','Безопасность мобильного банка','Проверка финансовой организации: реестр АРРФР','Лицензия и надзорные органы РК','Куда жаловаться: АРРФР, прокуратура, суд','Как вернуть деньги при мошенничестве','Защита персональных данных','Безопасность публичного Wi-Fi','Пенсионные мошенничества','Защита пожилых людей от мошенников','Цифровая финансовая грамотность'],done:[]},
+  {title:'Семейные финансы',sub:'21 тема · 135 минут',icon:'family',bg:'#FFF8F0',
+   topics:['Модели семейного бюджета: общий, раздельный, смешанный','Финансовые переговоры в семье','Распределение финансовых ролей в паре','Совместные финансовые цели','Финансовые разногласия: как решать','Финансовое воспитание детей по возрастам','Карманные деньги: система и размер','Детский вклад и накопления на образование','Расходы на образование: планирование','Государственные образовательные гранты в РК','Планирование крупных покупок: автомобиль, жильё','Алиментные обязательства в Казахстане','Раздел имущества при разводе','Наследство: закон и завещание в РК','Доверенности и финансовые полномочия','Уход за пожилыми родителями: финансовый аспект','Финансовое планирование при рождении ребёнка','Декретные выплаты и пособия в РК','Семейный инвестиционный портфель','Страхование жизни кормильца','Финансовая устойчивость семьи: диагностика'],done:[]},
+  {title:'Предпринимательство',sub:'22 темы · 150 минут',icon:'rocket',bg:'#F5FFF0',
+   topics:['Формы ведения бизнеса: ИП vs ТОО','Регистрация ИП через egov.kz','Регистрация ТОО: уставный капитал, документы','Специальные налоговые режимы для МСБ','Упрощённая декларация (ф.910)','Патент: кому подходит и как получить','ЕСП: единый совокупный платёж','Расчётный счёт для бизнеса: тарифы банков','Онлайн-кассы и фискализация в РК','Трудовой договор и ГПХ: различия','ОПВ и ОСМС за сотрудников','Бухгалтерия ИП: что нужно вести','Кредиты для МСБ: Даму и БРК','Государственные гранты для стартапов','Программа «Бизнес-Советник»','Франшиза: преимущества и риски','Маркетплейсы для казахстанского бизнеса','Экспорт из Казахстана: льготы','Защита интеллектуальной собственности','Ликвидация ИП и ТОО','Финансовое планирование для бизнеса','Точка безубыточности и финансовые показатели'],done:[]},
+  {title:'Валюта и обмен',sub:'20 тем · 125 минут',icon:'currency',bg:'#F0FAFF',
+   topics:['Как формируется обменный курс','Плавающий vs фиксированный курс тенге','Роль НБРК в курсовой политике','Валютный коридор и интервенции','Реальный эффективный обменный курс','Где выгодно менять валюту в Казахстане','Обменные пункты vs банки: сравнение','Курс наличный vs безналичный','Валютные риски при кредитах','Хеджирование валютного риска','Валютные депозиты: риски девальвации','Трансграничные переводы: SWIFT, Western Union','Системы мгновенных переводов','Переводы через Kaspi и другие сервисы','Криптовалюта как средство трансграничных платежей','Ограничения на вывоз валюты из РК','Валютный контроль для физических лиц','Евразийская экономическая зона и расчёты','Долларизация сбережений: за и против','Влияние нефтяных цен на курс тенге'],done:[]},
+  {title:'Цифровые финансы',sub:'21 тема · 135 минут',icon:'mobile',bg:'#F0F0FF',
+   topics:['Экосистема цифровых финансов Казахстана','Kaspi.kz: экосистема и финансовые продукты','Halyk Bank и Homebank','Freedom Bank и Digital продукты','Цифровой тенге: концепция и пилот НБРК','Технология блокчейн: принципы работы','Bitcoin и Ethereum: базовые принципы','Риски криптовалютных инвестиций','Регулирование крипты в РК: МФЦА','Биржи криптовалют: KYC и безопасность','Стейблкоины: USDT, USDC','DeFi: децентрализованные финансы','NFT: цифровые активы','Инвестиционные приложения для акций','Роботизированные советники (робо-эдвайзеры)','Оплата без карты: NFC, QR','Биометрия и идентификация в финансах','Open Banking и финтех','Кибербезопасность мобильных финансов','Будущее цифровых финансов','Регулирование финтех в Казахстане'],done:[]},
+  {title:'Финансовое планирование',sub:'22 темы · 150 минут',icon:'plan',bg:'#FFFFF0',
+   topics:['Личный финансовый план: что это и зачем','Финансовая диагностика: активы и пассивы','Чистый капитал и его рост','Короткосрочные цели: накопление за 1 год','Среднесрочные цели: 3–5 лет','Долгосрочные цели: пенсия и наследство','Правило 4%: расчёт пенсионного капитала','FI/RE движение: финансовая независимость','Инвестиционный портфель по возрасту','Ребалансировка портфеля','Страховой портфель семьи','Налоговая оптимизация в рамках закона','Финансовое планирование при смене работы','Планирование при переезде за рубеж','Завещание и передача активов','Трасты и фонды в РК','Финансовый советник: когда обращаться','Независимый vs банковский советник','Финансовый план на год: шаблон','Квартальный пересмотр плана','Финансовые кризисы: как подготовиться','Финансовая независимость: дорожная карта'],done:[]},
+];
+
+const quizData=[
+  // === БЮДЖЕТ ===
+  {q:'Вы зарабатываете 400 000 тг в месяц. По правилу 50/30/20 сколько должно идти на сбережения и инвестиции?',opts:['60 000 тг','80 000 тг','100 000 тг','120 000 тг'],correct:1,explanation:'20% от 400 000 = 80 000 тг. Именно эта доля по правилу 50/30/20 направляется на сбережения и инвестиции.'},
+  {q:'Какой метод бюджетирования предполагает, что каждый тенге дохода имеет конкретное назначение и баланс в конце месяца должен быть нулевым?',opts:['Метод конвертов','Нулевой бюджет','Правило 50/30/20','Метод Pay Yourself First'],correct:1,explanation:'Нулевой бюджет (Zero-Based Budgeting): доходы минус расходы/сбережения = 0. Это не означает, что нужно потратить всё — часть «расходов» — это взносы в сбережения.'},
+  {q:'Финансовая подушка безопасности должна покрывать расходы на сколько месяцев согласно общепринятым стандартам?',opts:['1–2 месяца','3–6 месяцев','12–18 месяцев','Минимум 24 месяца'],correct:1,explanation:'Стандартная рекомендация — 3–6 месяцев обязательных расходов. Наёмным работникам достаточно 3 месяцев, самозанятым и предпринимателям — 6 и более.'},
+  {q:'Что такое «инфляция образа жизни» (lifestyle inflation)?',opts:['Рост цен на товары в потребительской корзине','Рост личных расходов пропорционально росту доходов','Переплата за брендовые товары','Инфляция выше среднего уровня'],correct:1,explanation:'Lifestyle inflation — когда расходы растут вместе с доходами, не оставляя места для сбережений. Это одна из главных причин, почему высокооплачиваемые люди остаются без накоплений.'},
+  // === БАНКИ ===
+  {q:'Банк предлагает депозит: 12% годовых с ежемесячной капитализацией. Каков примерный ГЭСВ (эффективная ставка)?',opts:['12,00%','12,68%','11,50%','13,20%'],correct:1,explanation:'При ежемесячной капитализации ГЭСВ = (1 + 0.12/12)^12 − 1 ≈ 12,68%. Именно ГЭСВ отражает реальную доходность, а не номинальная ставка.'},
+  {q:'До какой суммы гарантируются депозиты физических лиц в банках Казахстана системой КФГД?',opts:['5 млн тенге','10 млн тенге','20 млн тенге','50 млн тенге'],correct:2,explanation:'КФГД (Казахстанский фонд гарантирования депозитов) гарантирует возврат вкладов до 20 млн тенге на одного вкладчика в одном банке. Депозиты в иностранной валюте — до эквивалента 5 млн тенге.'},
+  {q:'Вы открыли депозит на 1 000 000 тг под 10% годовых на 2 года с ежегодной капитализацией. Какова сумма в конце 2 лет?',opts:['1 200 000 тг','1 210 000 тг','1 100 000 тг','1 205 000 тг'],correct:1,explanation:'Год 1: 1 000 000 × 1.10 = 1 100 000 тг. Год 2: 1 100 000 × 1.10 = 1 210 000 тг. Разница с простым процентом (1 200 000) — эффект капитализации.'},
+  // === ИНВЕСТИЦИИ ===
+  {q:'Инвестор вложил 500 000 тг в ETF с годовой доходностью 8%. Через сколько лет удвоится капитал (правило 72)?',opts:['8 лет','9 лет','10 лет','12 лет'],correct:1,explanation:'Правило 72: 72 ÷ 8% = 9 лет. Это приближённая формула для расчёта времени удвоения капитала при заданной ставке доходности.'},
+  {q:'Что такое дюрация облигации?',opts:['Срок до погашения облигации','Взвешенный по выплатам срок, показывающий чувствительность цены к изменению ставок','Купонная ставка, делённая на цену облигации','Разница между номиналом и рыночной ценой'],correct:1,explanation:'Дюрация Маколея — средневзвешенный срок получения денежных потоков. Чем выше дюрация, тем сильнее цена облигации реагирует на изменение процентных ставок. Это ключевой показатель риска облигации.'},
+  {q:'Корреляция двух активов в портфеле равна −1. Что это означает для диверсификации?',opts:['Активы движутся одинаково — диверсификации нет','Активы не связаны — частичная диверсификация','Активы движутся противоположно — максимальная диверсификация','Один актив всегда убыточен'],correct:2,explanation:'При корреляции −1 активы движутся строго противоположно. Это идеальная диверсификация: когда один падает, другой растёт, снижая общий риск портфеля до минимума.'},
+  // === СТРАХОВАНИЕ ===
+  {q:'Что такое франшиза в страховании?',opts:['Ежегодная плата за страховой полис','Часть убытка, которую страхователь несёт самостоятельно','Комиссия страхового агента','Максимальная выплата по полису'],correct:1,explanation:'Франшиза — это сумма или процент убытка, которую страхователь оплачивает из своего кармана. Безусловная франшиза вычитается всегда; условная — только если убыток ниже её размера.'},
+  {q:'Чем ИСЖ (инвестиционное страхование жизни) отличается от классического страхования жизни?',opts:['ИСЖ не предусматривает выплату при смерти','ИСЖ сочетает страховую защиту с инвестированием, но гарантирует только возврат взноса','ИСЖ дешевле обычного страхования','ИСЖ — обязательный вид страхования'],correct:1,explanation:'ИСЖ — гибридный продукт: часть взноса идёт на страхование жизни, часть инвестируется. Гарантируется лишь возврат вложенной суммы, а инвестиционный доход — нет. Нередко ИСЖ продают как замену депозиту, что вводит людей в заблуждение.'},
+  // === КРЕДИТЫ ===
+  {q:'Вы берёте кредит 2 000 000 тг на 3 года под 18% годовых аннуитетными платежами. Чему примерно равен ежемесячный платёж?',opts:['55 556 тг','72 290 тг','66 667 тг','81 400 тг'],correct:1,explanation:'Аннуитетный платёж: PMT = PV × i / (1−(1+i)^−n), где i = 18%/12 = 1.5%, n = 36. PMT ≈ 72 290 тг. Простое деление суммы на срок (55 556) не учитывает проценты — типичная ошибка.'},
+  {q:'Что такое ПСК (полная стоимость кредита)?',opts:['Ежемесячный платёж по кредиту','Годовая ставка, включающая все комиссии и обязательные платежи','Остаток долга на конец срока','Штраф за досрочное погашение'],correct:1,explanation:'ПСК — полная стоимость кредита в % годовых, включающая номинальную ставку плюс все обязательные комиссии и страховки. Это главный показатель для сравнения кредитных предложений.'},
+  {q:'При аннуитетном графике в начале срока кредита большую часть платежа составляют:',opts:['Погашение основного долга','Проценты','Страховые взносы','Комиссии банка'],correct:1,explanation:'В начале аннуитетного графика тело долга велико, поэтому большую часть платежа съедают проценты. Ближе к концу срока соотношение меняется. Это важно понимать при досрочном погашении: в начале срока оно выгоднее всего.'},
+  // === НАЛОГИ ===
+  {q:'Физическое лицо продаёт квартиру, которой владело 10 месяцев, за 25 000 000 тг. Куплена она была за 20 000 000 тг. Нужно ли платить ИПН?',opts:['Нет, физлица освобождены от налога','Да, 10% с дохода 5 000 000 тг = 500 000 тг','Нет, сумма меньше 30 млн — освобождение','Да, но только если квартира не единственная'],correct:1,explanation:'Если квартира находилась в собственности менее 1 года, имущественный доход (разница цены продажи и покупки) облагается ИПН по ставке 10%. Порог для освобождения — владение более 1 года.'},
+  {q:'ИП на упрощённой декларации в Казахстане уплачивает налог по ставке:',opts:['3% от дохода','3% от оборота (полуго довой выручки)','10% от прибыли','6% от дохода минус расходы'],correct:1,explanation:'ИП на упрощёнке платит 3% от полугодового дохода (оборота), без учёта расходов. Декларация подаётся дважды в год — до 15 августа и до 15 февраля.'},
+  // === ФИНАНСОВАЯ ЗАЩИТА ===
+  {q:'Организация предлагает доход 50% в месяц и просит привлекать новых участников. Это признак:',opts:['Легального инвестиционного фонда','Схемы Понци (финансовой пирамиды)','Микрофинансовой организации','Форекс-брокера'],correct:1,explanation:'Обещание сверхдоходов (50% в месяц = 600% годовых) и акцент на привлечении новых участников — классические признаки финансовой пирамиды (схема Понци). Реальные инвестиции приносят 10–20% годовых в хороший год.'},
+  {q:'Вам позвонили «из службы безопасности банка» и просят продиктовать CVV-код карты для «блокировки подозрительной операции». Что делать?',opts:['Продиктовать код, чтобы защитить деньги','Немедленно положить трубку и перезвонить в банк по официальному номеру','Попросить перезвонить позже','Сообщить только последние 4 цифры карты'],correct:1,explanation:'Настоящие сотрудники банка НИКОГДА не запрашивают CVV, PIN, OTP-коды по телефону. Это вишинг (голосовое мошенничество). Нужно прервать звонок и связаться с банком самостоятельно по номеру на оборотной стороне карты.'},
+  // === СЕМЕЙНЫЕ ФИНАНСЫ ===
+  {q:'Какая модель семейного бюджета предусматривает, что каждый партнёр ведёт свои расходы самостоятельно, а общие расходы делятся поровну или пропорционально доходам?',opts:['Общий бюджет','Раздельный бюджет','Смешанный бюджет','Бюджет кормильца'],correct:1,explanation:'Раздельный бюджет: личные расходы каждый несёт сам, общие (аренда, продукты, коммунальные) делятся по договорённости. Подходит парам с разными финансовыми привычками.'},
+  // === ПРЕДПРИНИМАТЕЛЬСТВО ===
+  {q:'ИП в Казахстане нанял 5 сотрудников. Какой налоговый режим он НЕ может применять?',opts:['Упрощённую декларацию','Патент','Общеустановленный режим','Специальный режим на основе ЕСП'],correct:1,explanation:'Патент доступен только для ИП без наёмных работников с доходом до 3 528 MРП в год. При наличии сотрудников патент применять нельзя.'},
+  {q:'Что такое точка безубыточности бизнеса?',opts:['Момент, когда выручка равна сумме всех долгов','Объём продаж, при котором доходы покрывают все расходы (прибыль = 0)','Минимальная выручка для уплаты налогов','Порог оборота для регистрации плательщиком НДС'],correct:1,explanation:'Точка безубыточности (BEP) = Постоянные расходы ÷ (Цена − Переменные затраты на единицу). При этом объёме бизнес не зарабатывает и не теряет. Всё что выше — прибыль.'},
+  // === ВАЛЮТА ===
+  {q:'Тенге ослаб с 450 до 500 тг/доллар. На сколько процентов обесценился тенге?',opts:['10%','11,1%','12,5%','50%'],correct:1,explanation:'Обесценивание валюты считается от СТАРОГО курса: (500−450)/450 × 100% ≈ 11,1%. Ошибка — считать от нового курса, это дало бы 10%. Это важно при оценке потерь от девальвации.'},
+  // === ЦИФРОВЫЕ ФИНАНСЫ ===
+  {q:'Что такое стейблкоин?',opts:['Криптовалюта с максимально высокой волатильностью','Криптовалюта, привязанная к стабильному активу (доллар, золото)','Государственная криптовалюта','Криптовалюта с фиксированной эмиссией'],correct:1,explanation:'Стейблкоин — криптовалюта, цена которой привязана к стабильному активу, обычно доллару США (USDT, USDC). Используется для хранения стоимости и переводов без волатильности биткоина.'},
+  // === ФИНАНСОВОЕ ПЛАНИРОВАНИЕ ===
+  {q:'По правилу 4% — сколько капитала нужно накопить, чтобы жить на пассивный доход 300 000 тг в месяц (3 600 000 тг в год)?',opts:['36 000 000 тг','72 000 000 тг','90 000 000 тг','18 000 000 тг'],correct:2,explanation:'Правило 4%: капитал = годовые расходы ÷ 0.04 = 3 600 000 ÷ 0.04 = 90 000 000 тг. При таком портфеле можно ежегодно изымать 4% без истощения капитала на горизонте 30 лет.'},
+  {q:'Инвестор 30 лет вкладывает 50 000 тг в месяц под 10% годовых. Инвестор 40 лет вкладывает 100 000 тг в месяц под те же 10%. Кто накопит больше к 60 годам?',opts:['Тот, кто начал в 40 лет — он вкладывает вдвое больше','Тот, кто начал в 30 лет — несмотря на меньший взнос','Они накопят одинаково','Зависит от доходности рынка'],correct:1,explanation:'Это демонстрация силы сложного процента. Инвестор с 30 лет имеет 30 лет роста vs 20 лет. При расчёте FV: 50 000 за 30 лет ≈ 113 млн тг; 100 000 за 20 лет ≈ 76 млн тг. Время важнее суммы взноса.'},
+];
+
+let currentModule=1;
+let qIdx=0,selected=null,answered=false,score=0;
+let quizModuleIdx=null;
+let currentUser=null;
+let users={};
+let progress={};
+
+// ===== ОБЛАЧНАЯ БАЗА ДАННЫХ (Artifact Storage) =====
+// Данные хранятся в облаке и доступны между сессиями.
+// Ключи: "users" (все аккаунты), "progress:<email>" (прогресс пользователя)
+
+async function dbLoadUsers(){
+  try{
+    const r=await window.storage.get('finlit_users');
+    if(r&&r.value) users=JSON.parse(r.value);
+  }catch(e){ users={}; }
+}
+
+async function dbSaveUsers(){
+  try{
+    await window.storage.set('finlit_users',JSON.stringify(users));
+  }catch(e){ console.error('DB save users error',e); }
+}
+
+async function dbLoadProgress(email){
+  try{
+    const key='finlit_progress:'+email.replace(/[@.]/g,'_');
+    const r=await window.storage.get(key);
+    if(r&&r.value) progress[email]=JSON.parse(r.value);
+    else progress[email]={points:0,testsDone:0,modulesDone:{}};
+  }catch(e){ progress[email]={points:0,testsDone:0,modulesDone:{}}; }
+}
+
+async function dbSaveProgress(email){
+  try{
+    const key='finlit_progress:'+email.replace(/[@.]/g,'_');
+    await window.storage.set(key,JSON.stringify(progress[email]));
+  }catch(e){ console.error('DB save progress error',e); }
+}
+
+function getProgress(){
+  if(!currentUser)return{points:0,testsDone:0,modulesDone:{}};
+  return progress[currentUser]||{points:0,testsDone:0,modulesDone:{}};
+}
+
+function saveProgress(){
+  if(!currentUser)return;
+  dbSaveProgress(currentUser);
+}
+
+async function doLogin(){
+  const email=document.getElementById('login-email').value.trim();
+  const pwd=document.getElementById('login-password').value;
+  const err=document.getElementById('form-error');
+  if(!email||!pwd){err.textContent='Заполните все поля';err.classList.add('show');return;}
+  showDbStatus('Проверяем данные...');
+  await dbLoadUsers();
+  if(!users[email]){hideDbStatus();err.textContent='Аккаунт не найден. Зарегистрируйтесь.';err.classList.add('show');return;}
+  if(users[email].password!==pwd){hideDbStatus();err.textContent='Неверный пароль';err.classList.add('show');return;}
+  err.classList.remove('show');
+  currentUser=email;
+  localStorage.setItem('finlit_current',email);
+  await dbLoadProgress(email);
+  hideDbStatus();
+  afterLogin(users[email].name);
+  closeLogin();
+}
+
+async function doRegister(){
+  const name=document.getElementById('reg-name').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const pwd=document.getElementById('reg-password').value;
+  const err=document.getElementById('form-error');
+  if(!name||!email||!pwd){err.textContent='Заполните все поля';err.classList.add('show');return;}
+  if(pwd.length<6){err.textContent='Пароль должен быть минимум 6 символов';err.classList.add('show');return;}
+  showDbStatus('Создаём аккаунт...');
+  await dbLoadUsers();
+  if(users[email]){hideDbStatus();err.textContent='Этот email уже зарегистрирован';err.classList.add('show');return;}
+  users[email]={name,password:pwd,createdAt:new Date().toISOString()};
+  await dbSaveUsers();
+  progress[email]={points:0,testsDone:0,modulesDone:{},streak:1};
+  await dbSaveProgress(email);
+  currentUser=email;
+  localStorage.setItem('finlit_current',email);
+  hideDbStatus();
+  afterLogin(name);
+  closeLogin();
+  showToast('Добро пожаловать, '+name+'!','gold');
+}
+
+function afterLogin(name){
+  const initials=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('nav-user-btn').textContent=initials;
+  document.getElementById('nav-tabs').style.display='flex';
+  loadModuleProgress();
+  showScreen('dashboard');
+  updateDashStats();
+}
+
+function logout(){
+  currentUser=null;
+  localStorage.removeItem('finlit_current');
+  users={};
+  progress={};
+  document.getElementById('nav-user-btn').textContent='?';
+  document.getElementById('nav-tabs').style.display='none';
+  showScreen('landing');
+  showToast('Вы вышли из аккаунта');
+}
+
+function toggleUserMenu(){document.getElementById('user-menu').classList.toggle('open');}
+function closeUserMenu(){document.getElementById('user-menu').classList.remove('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-user')&&!e.target.closest('.nav-user-menu'))closeUserMenu();});
+
+function openLogin(){
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('form-error').classList.remove('show');
+}
+function closeLogin(){document.getElementById('modal-overlay').classList.remove('open');}
+function closeModalOutside(e){if(e.target===document.getElementById('modal-overlay'))closeLogin();}
+function switchToRegister(){
+  document.getElementById('form-login').style.display='none';
+  document.getElementById('form-register').style.display='block';
+  document.getElementById('modal-sub').textContent='Создайте аккаунт — это бесплатно';
+  document.getElementById('form-error').classList.remove('show');
+}
+function switchToLogin(){
+  document.getElementById('form-register').style.display='none';
+  document.getElementById('form-login').style.display='block';
+  document.getElementById('modal-sub').textContent='Войдите, чтобы начать обучение';
+  document.getElementById('form-error').classList.remove('show');
+}
+
+function showScreen(id){
+  if(['dashboard','learn','chat','progress','profile'].includes(id)&&!currentUser){openLogin();return;}
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>{
+    const ids=['dashboard','learn','chat','progress'];
+    t.classList.toggle('active',ids[i]===id);
+  });
+  document.getElementById('screen-'+id).classList.add('active');
+  if(id==='progress')buildProgressScreen();
+  if(id==='dashboard'){updateDashStats();buildDashModules();}
+  if(id==='profile')buildProfileScreen();
+}
+
+function goHome(){
+  if(currentUser)showScreen('dashboard');else showScreen('landing');
+}
+
+function scrollToFeatures(){
+  document.getElementById('features-section').scrollIntoView({behavior:'smooth'});
+}
+
+function loadModuleProgress(){
+  if(!currentUser)return;
+  const p=getProgress();
+  modules.forEach((m,i)=>{
+    m.done=(p.modulesDone[i]||[]);
+  });
+}
+
+function buildDashModules(){
+  const grid=document.getElementById('dash-modules-grid');
+  grid.innerHTML=modules.map((m,i)=>{
+    const pct=m.topics.length>0?Math.round(m.done.length/m.topics.length*100):0;
+    const badge=pct===100?'<span class="module-badge badge-done">Завершён</span>':pct>0?'<span class="module-badge badge-progress">В процессе</span>':'<span class="module-badge badge-new">Новый</span>';
+    return`<div class="module-card" onclick="goToModule(${i})">
+      <div class="module-icon" style="background:${m.bg};color:#555">${moduleIcons[m.icon]||''}</div>
+      <div class="module-info">
+        <div class="module-title">${m.title}</div>
+        <div class="module-meta">${m.sub}</div>
+        <div class="progress-bar-bg" style="margin-top:8px"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+      </div>${badge}</div>`;
+  }).join('');
+}
+
+function updateDashStats(){
+  const p=getProgress();
+  const doneModules=modules.filter((_,i)=>(p.modulesDone[i]||[]).length===modules[i].topics.length&&modules[i].topics.length>0).length;
+  document.getElementById('stat-points').textContent=p.points||0;
+  document.getElementById('stat-modules').textContent=doneModules+'/12';
+  document.getElementById('stat-streak').textContent=p.streak||1;
+  if(currentUser&&users[currentUser]){
+    document.getElementById('dash-user-name').textContent=users[currentUser].name;
+  }
+}
+
+function goToModule(idx){
+  currentModule=idx;setLearnModule(idx);showScreen('learn');
+}
+
+function setLearnModule(idx){
+  const m=modules[idx];
+  document.getElementById('learn-module-title').textContent=m.title;
+  document.getElementById('learn-module-sub').textContent=m.sub;
+  const list=document.getElementById('topics-list');
+  list.innerHTML=m.topics.map((t,i)=>`
+    <div class="topic-item" onclick="openTopic(${idx},${i})">
+      <div class="topic-num ${m.done.includes(i)?'done':''}">${m.done.includes(i)?'<svg class="icon-inline" style="vertical-align:-2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>':(i+1)}</div>
+      <div class="topic-text">${t}</div>
+      <span class="topic-arrow"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </div>`).join('');
+}
+
+function openTopic(moduleIdx,topicIdx){
+  currentModule=moduleIdx;
+  quizModuleIdx=moduleIdx;
+  const m=modules[moduleIdx];
+  document.getElementById('lesson-title').textContent=m.topics[topicIdx];
+  if(!m.done.includes(topicIdx)){
+    m.done.push(topicIdx);
+    const p=getProgress();
+    if(!p.modulesDone[moduleIdx])p.modulesDone[moduleIdx]=[];
+    if(!p.modulesDone[moduleIdx].includes(topicIdx)){
+      p.modulesDone[moduleIdx].push(topicIdx);
+      p.points=(p.points||0)+10;
+    }
+    progress[currentUser]=p;
+    saveProgress();
+    showToast('<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> +10 баллов за урок');
+  }
+  goToLesson();
+}
+
+function goToLesson(){showScreen('lesson');}
+
+// ===== GAME ENGINE =====
+let currentGameMode = 'classic';
+let timerInterval = null;
+let timeLeft = 15;
+let bonusPoints = 0;
+let streakCount = 0;
+let totalBonusEarned = 0;
+let comboCount = 0;
+
+// Extended quiz data with more question types
+const matchData = [
+  {
+    q:'Сопоставь финансовые термины с их определениями',
+    pairs:[
+      {term:'ГЭСВ',def:'Эффективная годовая ставка с учётом капитализации'},
+      {term:'Дюрация',def:'Чувствительность облигации к изменению ставок'},
+      {term:'ПСК',def:'Полная стоимость кредита со всеми комиссиями'},
+      {term:'КФГД',def:'Гарантирует вклады до 20 млн тенге'},
+    ],
+    explanation:'ГЭСВ — реальная ставка с учётом начисления; дюрация — риск-метрика облигации; ПСК — сравниваем кредиты; КФГД защищает вкладчиков РК.'
+  },
+  {
+    q:'Сопоставь виды расходов с категориями бюджета 50/30/20',
+    pairs:[
+      {term:'Аренда квартиры',def:'50% — обязательные нужды'},
+      {term:'Кино с друзьями',def:'30% — личные желания'},
+      {term:'Вклад в банке',def:'20% — сбережения'},
+      {term:'Продукты питания',def:'50% — обязательные нужды'},
+    ],
+    explanation:'50% — базовые потребности (аренда, еда); 30% — то что хочется; 20% — будущее. Продукты и аренда — всегда нужды.'
+  }
+];
+
+const sliderData = [
+  {
+    q:'По правилу 72, при доходности 6% годовых сколько лет нужно чтобы удвоить капитал?',
+    answer:12, min:5, max:25, unit:'лет', tolerance:1,
+    explanation:'72 ÷ 6% = 12 лет. Правило 72 — быстрая оценка: делите 72 на ставку и получаете время удвоения.'
+  },
+  {
+    q:'Вы зарабатываете 500 000 тг. По правилу 50/30/20 сколько тенге идёт на сбережения?',
+    answer:100, min:0, max:300, unit:'000 тг', tolerance:5,
+    explanation:'20% от 500 000 = 100 000 тг. Именно эта сумма — ваш путь к финансовой свободе!'
+  },
+  {
+    q:'Страхование вкладов в Казахстане (КФГД) покрывает депозиты до скольки миллионов тенге?',
+    answer:20, min:5, max:50, unit:'млн тг', tolerance:0,
+    explanation:'Ровно 20 млн тенге — гарантия КФГД для каждого вкладчика в одном банке. Это защита от банкротства банка.'
+  }
+];
+
+const sorterData = [
+  {
+    q:'Распредели инструменты по уровню риска: перетащи карточки в нужную корзину',
+    categories:['<svg class="icon-dot risk-low" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg> Низкий риск','<svg class="icon-dot risk-high" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg> Высокий риск'],
+    items:[
+      {label:'Депозит в банке', correct:0},
+      {label:'Акции стартапов', correct:1},
+      {label:'Криптовалюта', correct:1},
+      {label:'ГЦБ (гособлигации)', correct:0},
+      {label:'ETF S&P 500', correct:0},
+      {label:'Биткоин', correct:1},
+    ],
+    explanation:'Депозиты и ГЦБ — низкий риск, гарантированная доходность. ETF диверсифицирован — умеренный. Крипта и стартапы — высокая волатильность.'
+  },
+  {
+    q:'Распредели расходы по категориям семейного бюджета',
+    categories:['<svg class="icon-dot" style="width:13px;height:13px;color:var(--text-muted)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Обязательные','<svg class="icon-dot" style="width:13px;height:13px;color:var(--gold-dark)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Желания'],
+    items:[
+      {label:'Коммунальные услуги', correct:0},
+      {label:'Netflix подписка', correct:1},
+      {label:'Ипотека', correct:0},
+      {label:'Ресторан в пятницу', correct:1},
+      {label:'Интернет', correct:0},
+      {label:'Новые кроссовки', correct:1},
+    ],
+    explanation:'Коммунальные, ипотека, интернет — обязательны для жизни. Netflix, рестораны, кроссовки — это "30%" желаний.'
+  }
+];
+
+function exitQuiz(){
+  clearInterval(timerInterval);
+  showScreen('lesson');
+}
+
+function startQuiz(){
+  qIdx=0;selected=null;answered=false;score=0;
+  streakCount=0;totalBonusEarned=0;comboCount=0;
+  clearInterval(timerInterval);
+  showScreen('quiz');
+  showGameModeSelect();
+}
+
+function showGameModeSelect(){
+  document.getElementById('quiz-screen-title').textContent='Выбери режим игры';
+  document.getElementById('quiz-body').innerHTML=`
+    <div class="game-mode-screen">
+      <div class="game-mode-title">Как будем проверять знания?</div>
+      <div class="game-mode-sub">Выбери мини-игру — каждый режим даёт очки по-разному</div>
+      <div class="game-modes-grid">
+        <div class="game-mode-card" onclick="selectGameMode('classic')">
+          <span class="gm-badge">КЛАССИКА</span>
+          <svg class="icon-gm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+          <div class="gm-title">Классический тест</div>
+          <div class="gm-desc">4 варианта ответа, объяснения после каждого вопроса</div>
+        </div>
+        <div class="game-mode-card" onclick="selectGameMode('speed')">
+          <span class="gm-badge"><svg class="icon-inline" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> ОГОНЬ</span>
+          <svg class="icon-gm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+          <div class="gm-title">Скоростной раунд</div>
+          <div class="gm-desc">15 секунд на вопрос. Быстрые ответы = бонусные баллы!</div>
+        </div>
+        <div class="game-mode-card" onclick="selectGameMode('match')">
+          <svg class="icon-gm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="15" rx="2"/><path d="M8 7V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-3"/></svg>
+          <div class="gm-title">Найди пару</div>
+          <div class="gm-desc">Перетащи термин к верному определению</div>
+        </div>
+        <div class="game-mode-card" onclick="selectGameMode('sorter')">
+          <svg class="icon-gm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.5 4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <div class="gm-title">Сортировщик</div>
+          <div class="gm-desc">Разложи понятия по правильным категориям</div>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="game-mode-card" onclick="selectGameMode('slider')" style="grid-column:span 2;display:flex;align-items:center;gap:16px;text-align:left;padding:1rem 1.2rem">
+          <svg class="icon-gm" style="margin:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>
+          <div>
+            <div class="gm-title">Угадай число</div>
+            <div class="gm-desc">Двигай слайдер пока не угадаешь правильный ответ — ±1 тоже считается</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function selectGameMode(mode){
+  currentGameMode = mode;
+  qIdx=0;score=0;streakCount=0;comboCount=0;
+  clearInterval(timerInterval);
+
+  const titles = {
+    classic:'Классический тест',
+    speed:'Скоростной раунд',
+    match:'Найди пару',
+    slider:'Угадай число',
+    sorter:'Сортировщик',
+  };
+  document.getElementById('quiz-screen-title').textContent = titles[mode]||'Тест';
+
+  if(mode==='match') renderMatchGame();
+  else if(mode==='slider') renderSliderGame();
+  else if(mode==='sorter') renderSorterGame();
+  else renderQuiz();
+}
+
+// ---- CLASSIC / SPEED QUIZ ----
+function renderQuiz(){
+  const body=document.getElementById('quiz-body');
+  const pool = quizData;
+
+  if(qIdx>=pool.length){
+    renderResult(); return;
+  }
+  const q=pool[qIdx];
+  const isSpeed = currentGameMode==='speed';
+  const streakDots = Array.from({length:Math.min(5,pool.length)},(_,i)=>{
+    const cls = i<qIdx ? (/* we track in quizResults */ 'active') : '';
+    return `<div class="streak-dot ${cls}" id="sd-${i}"></div>`;
+  }).join('');
+
+  body.innerHTML=`
+    <div class="quiz-progress-row">
+      <span class="quiz-progress-text">Вопрос ${qIdx+1} / ${pool.length}</span>
+      <span class="quiz-progress-text"><svg class="icon-inline" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> ${score} правильных</span>
+    </div>
+    <div class="progress-bar-bg" style="margin-bottom:${isSpeed?'0':'1rem'}"><div class="progress-bar-fill" style="width:${(qIdx/pool.length*100)}%"></div></div>
+    ${isSpeed?`<div class="timer-row" style="margin-top:8px">
+      <div class="timer-bar-bg"><div class="timer-bar-fill" id="timer-fill" style="width:100%"></div></div>
+      <span class="timer-label" id="timer-label">15</span>
+      <span class="bonus-badge" id="bonus-badge">+5 <svg class="icon-inline" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 21 12 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 4H4a1 1 0 0 0-1 1v3a4 4 0 0 0 4 4 4 4 0 0 0 4-4V5a1 1 0 0 0-1-1H7z"/><path d="M17 4h3a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4 4 4 0 0 1-4-4V5a1 1 0 0 1 1-1h3z"/><line x1="7" y1="4" x2="17" y2="4"/></svg></span>
+    </div>`:'<br>'}
+    <div class="streak-row">${streakDots}</div>
+    <div class="q-card">
+      <div class="q-text">${q.q}</div>
+      ${q.opts.map((o,i)=>`<div class="option" id="opt-${i}" onclick="selectOption(${i})">
+        <div class="option-letter">${'АБВГ'[i]}</div>${o}
+      </div>`).join('')}
+      <div class="explanation" id="explanation">${q.explanation}</div>
+    </div>
+    <button class="quiz-btn primary" id="next-btn" onclick="nextQuestion()" style="display:none">
+      ${qIdx<pool.length-1?'Следующий <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>':'Завершить тест'}
+    </button>`;
+
+  // Update past streaks
+  for(let i=0;i<qIdx;i++){
+    const sd=document.getElementById('sd-'+i);
+    if(sd) sd.classList.add('active');
+  }
+
+  if(isSpeed) startTimer();
+}
+
+let quizResults = [];
+
+function startTimer(){
+  timeLeft=15;bonusPoints=0;
+  clearInterval(timerInterval);
+  const fill=document.getElementById('timer-fill');
+  const label=document.getElementById('timer-label');
+  const bonus=document.getElementById('bonus-badge');
+
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    const pct=(timeLeft/15)*100;
+    if(fill){fill.style.width=pct+'%';}
+    if(label) label.textContent=timeLeft;
+
+    if(timeLeft<=5){
+      if(fill) fill.classList.add('warn');
+      if(label) label.classList.add('warn');
+    }
+    if(timeLeft>10){
+      bonusPoints=5;
+      if(bonus){bonus.innerHTML='+5 <svg class="icon-inline" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 21 12 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 4H4a1 1 0 0 0-1 1v3a4 4 0 0 0 4 4 4 4 0 0 0 4-4V5a1 1 0 0 0-1-1H7z"/><path d="M17 4h3a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4 4 4 0 0 1-4-4V5a1 1 0 0 1 1-1h3z"/><line x1="7" y1="4" x2="17" y2="4"/></svg>';bonus.classList.add('show');}
+    } else if(timeLeft>5){
+      bonusPoints=3;
+      if(bonus){bonus.innerHTML='+3 <svg class="icon-inline" style="width:11px;height:11px" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';bonus.classList.add('show');}
+    } else {
+      bonusPoints=1;
+      if(bonus){bonus.textContent='+1';bonus.classList.remove('show');}
+    }
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      // Auto-wrong
+      if(!answered){
+        answered=true;
+        const q=quizData[qIdx];
+        document.querySelectorAll('.option').forEach((el,j)=>{
+          if(j===q.correct)el.classList.add('correct');
+        });
+        document.getElementById('explanation').classList.add('show');
+        const nb=document.getElementById('next-btn');
+        if(nb)nb.style.display='block';
+        quizResults.push(false);
+        showCombo(false);
+      }
+    }
+  },1000);
+}
+
+function selectOption(i){
+  if(answered)return;
+  answered=true;selected=i;
+  clearInterval(timerInterval);
+  const q=quizData[qIdx];
+  const isCorrect = i===q.correct;
+
+  document.querySelectorAll('.option').forEach((el,j)=>{
+    if(j===q.correct)el.classList.add('correct');
+    else if(j===i&&!isCorrect)el.classList.add('wrong');
+  });
+
+  if(isCorrect){
+    score++;
+    comboCount++;
+    const bp = currentGameMode==='speed'?bonusPoints:0;
+    totalBonusEarned+=bp;
+    showCombo(true, comboCount, bp);
+
+    const sd=document.getElementById('sd-'+qIdx);
+    if(sd){sd.classList.add('active');}
+  } else {
+    comboCount=0;
+    const sd=document.getElementById('sd-'+qIdx);
+    if(sd){sd.classList.add('wrong');}
+    showCombo(false);
+  }
+  quizResults.push(isCorrect);
+  document.getElementById('explanation').classList.add('show');
+  const nb=document.getElementById('next-btn');
+  if(nb)nb.style.display='block';
+}
+
+function showCombo(correct, count, bonus){
+  const el=document.getElementById('combo-flash');
+  if(!el)return;
+  const flame='<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
+  const zap='<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+  const sparkle='<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>';
+  const xIcon='<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+  const checkIcon='<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  if(correct && count>=2){
+    el.innerHTML = count>=4 ? `${flame} Серия ${count}!` : count===3 ? `${zap} Тройка!` : `${sparkle} ${count} подряд!`;
+  } else if(correct && bonus>0){
+    el.innerHTML = `+${bonus} бонус ${zap}`;
+  } else if(!correct){
+    el.innerHTML = `${xIcon} Увы...`;
+  } else {
+    el.innerHTML = `${checkIcon} Верно!`;
+  }
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),900);
+}
+
+function nextQuestion(){
+  qIdx++;selected=null;answered=false;
+  clearInterval(timerInterval);
+  if(currentGameMode==='match') renderMatchGame();
+  else if(currentGameMode==='slider') renderSliderGame();
+  else if(currentGameMode==='sorter') renderSorterGame();
+  else renderQuiz();
+}
+
+// ---- MATCH GAME ----
+let matchAnswers={};
+let matchDragging=null;
+
+function renderMatchGame(){
+  const pool = matchData;
+  if(qIdx>=pool.length){renderResult();return;}
+  const md=pool[qIdx];
+  matchAnswers={};
+
+  // Shuffle defs
+  const shuffledDefs = [...md.pairs].sort(()=>Math.random()-0.5);
+
+  document.getElementById('quiz-body').innerHTML=`
+    <div class="quiz-progress-row">
+      <span class="quiz-progress-text">Задание ${qIdx+1} / ${pool.length}</span>
+      <span class="quiz-progress-text"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="15" rx="2"/><path d="M8 7V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-3"/></svg> Найди пару</span>
+    </div>
+    <div class="match-instructions">Перетащи термин (слева) к его определению (справа)</div>
+    <div class="match-game">
+      <div class="match-cols">
+        <div>
+          <div class="match-col-label">Термины</div>
+          ${md.pairs.map((p,i)=>`
+            <div class="match-term" id="term-${i}" draggable="true"
+              ondragstart="matchDragStart(${i})"
+              ondragend="matchDragEnd()">${p.term}</div>
+          `).join('')}
+        </div>
+        <div>
+          <div class="match-col-label">Определения</div>
+          ${shuffledDefs.map((p,i)=>`
+            <div class="match-def" id="def-${i}"
+              data-correct="${md.pairs.findIndex(x=>x.def===p.def)}"
+              ondragover="event.preventDefault();this.classList.add('drag-over')"
+              ondragleave="this.classList.remove('drag-over')"
+              ondrop="matchDrop(event,${i},this)">${p.def}</div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="explanation" id="explanation">${md.explanation}</div>
+    <button class="quiz-btn primary" id="next-btn" onclick="nextQuestion()" style="display:none">
+      ${qIdx<pool.length-1?'Следующее задание <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>':'Завершить'}
+    </button>`;
+}
+
+function matchDragStart(termIdx){
+  matchDragging=termIdx;
+  setTimeout(()=>{
+    const t=document.getElementById('term-'+termIdx);
+    if(t)t.classList.add('dragging');
+  },0);
+}
+function matchDragEnd(){
+  if(matchDragging!==null){
+    const t=document.getElementById('term-'+matchDragging);
+    if(t)t.classList.remove('dragging');
+  }
+  matchDragging=null;
+}
+function matchDrop(e,defIdx,defEl){
+  e.preventDefault();
+  defEl.classList.remove('drag-over');
+  if(matchDragging===null)return;
+
+  const termIdx=matchDragging;
+  const correctTermIdx=parseInt(defEl.dataset.correct);
+  const isOk = termIdx===correctTermIdx;
+
+  defEl.classList.add(isOk?'filled-ok':'filled-wrong');
+  const termEl=document.getElementById('term-'+termIdx);
+  if(termEl){
+    termEl.classList.add(isOk?'matched-ok':'matched-wrong');
+    termEl.draggable=false;
+  }
+
+  matchAnswers[termIdx]=isOk;
+  if(isOk) score++;
+
+  // Check if all matched
+  const md=matchData[qIdx];
+  if(Object.keys(matchAnswers).length>=md.pairs.length){
+    document.getElementById('explanation').classList.add('show');
+    const nb=document.getElementById('next-btn');
+    if(nb)nb.style.display='block';
+  }
+}
+
+// ---- SLIDER GAME ----
+let sliderChecked=false;
+
+function renderSliderGame(){
+  const pool=sliderData;
+  if(qIdx>=pool.length){renderResult();return;}
+  const sd=pool[qIdx];
+  sliderChecked=false;
+
+  document.getElementById('quiz-body').innerHTML=`
+    <div class="quiz-progress-row">
+      <span class="quiz-progress-text">Вопрос ${qIdx+1} / ${pool.length}</span>
+      <span class="quiz-progress-text"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg> Угадай число</span>
+    </div>
+    <div class="slider-game">
+      <div class="slider-q">${sd.q}</div>
+      <div class="slider-val-display">
+        <span id="slider-val">${Math.round((sd.min+sd.max)/2)}</span>
+        <span class="slider-val-unit">${sd.unit}</span>
+      </div>
+      <div class="slider-track-wrap">
+        <input type="range" class="slider-input" id="slider-inp"
+          min="${sd.min}" max="${sd.max}" value="${Math.round((sd.min+sd.max)/2)}"
+          oninput="updateSliderDisplay(this.value)">
+        <div class="slider-marks">
+          <span class="slider-mark">${sd.min} ${sd.unit}</span>
+          <span class="slider-mark">${sd.max} ${sd.unit}</span>
+        </div>
+      </div>
+      <button class="slider-check-btn" id="slider-check-btn" onclick="checkSlider()">Проверить ответ <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      <div class="slider-feedback" id="slider-feedback"></div>
+      <div class="explanation" id="explanation" style="margin-top:8px">${sd.explanation}</div>
+    </div>
+    <button class="quiz-btn primary" id="next-btn" onclick="nextQuestion()" style="display:none;margin-top:8px">
+      ${qIdx<pool.length-1?'Следующий <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>':'Завершить'}
+    </button>`;
+}
+
+function updateSliderDisplay(val){
+  const el=document.getElementById('slider-val');
+  if(el) el.textContent=val;
+}
+
+function checkSlider(){
+  if(sliderChecked)return;
+  sliderChecked=true;
+  const sd=sliderData[qIdx];
+  const val=parseInt(document.getElementById('slider-inp').value);
+  const diff=Math.abs(val-sd.answer);
+  const isOk=diff<=sd.tolerance;
+
+  const fb=document.getElementById('slider-feedback');
+  const cb=document.getElementById('slider-check-btn');
+  if(cb)cb.disabled=true;
+
+  if(isOk){
+    score++;
+    fb.className='slider-feedback ok';
+    fb.innerHTML=diff===0?`<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Точно! Правильный ответ: ${sd.answer} ${sd.unit}`:`<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg> Почти точно! Правильный ответ: ${sd.answer} ${sd.unit}`;
+    comboCount++;
+    showCombo(true,comboCount,0);
+  } else {
+    fb.className='slider-feedback wrong';
+    fb.innerHTML=`<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Ваш ответ: ${val}. Правильно: ${sd.answer} ${sd.unit}`;
+    comboCount=0;
+    showCombo(false);
+  }
+
+  document.getElementById('explanation').classList.add('show');
+  const nb=document.getElementById('next-btn');
+  if(nb)nb.style.display='block';
+}
+
+// ---- SORTER GAME ----
+let sorterPlaced={};
+let sorterDraggingItem=null;
+
+function renderSorterGame(){
+  const pool=sorterData;
+  if(qIdx>=pool.length){renderResult();return;}
+  const sd=pool[qIdx];
+  sorterPlaced={};
+  const shuffled=[...sd.items].sort(()=>Math.random()-0.5);
+
+  document.getElementById('quiz-body').innerHTML=`
+    <div class="quiz-progress-row">
+      <span class="quiz-progress-text">Задание ${qIdx+1} / ${pool.length}</span>
+      <span class="quiz-progress-text"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.5 4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Сортировщик</span>
+    </div>
+    <div class="sorter-game">
+      <div class="sorter-q">${sd.q}</div>
+      <div class="sorter-categories">
+        ${sd.categories.map((cat,ci)=>`
+          <div class="sorter-bucket" id="bucket-${ci}"
+            ondragover="event.preventDefault();this.classList.add('drag-over')"
+            ondragleave="this.classList.remove('drag-over')"
+            ondrop="sorterDrop(event,${ci})">
+            <div class="sorter-bucket-label">${cat}</div>
+          </div>`).join('')}
+      </div>
+      <div class="sorter-items-pool" id="sorter-pool">
+        ${shuffled.map((item,i)=>`
+          <div class="sorter-item" id="sitem-${i}" draggable="true"
+            data-correct="${item.correct}" data-label="${item.label}"
+            ondragstart="sorterDragStart(this)"
+            ondragend="this.style.opacity='1'">${item.label}</div>
+        `).join('')}
+      </div>
+      <button class="sorter-check-btn" id="sorter-check-btn" onclick="checkSorter()" style="display:none">Проверить <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      <div class="explanation" id="explanation" style="margin-top:10px">${sd.explanation}</div>
+    </div>
+    <button class="quiz-btn primary" id="next-btn" onclick="nextQuestion()" style="display:none;margin-top:8px">
+      ${qIdx<pool.length-1?'Следующее задание <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>':'Завершить'}
+    </button>`;
+}
+
+function sorterDragStart(el){
+  sorterDraggingItem=el;
+  el.style.opacity='0.5';
+}
+
+function sorterDrop(e,catIdx){
+  e.preventDefault();
+  const bucket=document.getElementById('bucket-'+catIdx);
+  bucket.classList.remove('drag-over');
+  if(!sorterDraggingItem)return;
+
+  // Move item into bucket visually
+  const item=sorterDraggingItem;
+  item.classList.add('in-bucket');
+  bucket.appendChild(item);
+  sorterPlaced[item.id]=catIdx;
+
+  // Show check button if all placed
+  const pool=document.getElementById('sorter-pool');
+  const allItems=document.querySelectorAll('.sorter-item');
+  let allPlaced=true;
+  allItems.forEach(it=>{
+    if(!sorterPlaced[it.id])allPlaced=false;
+  });
+  if(allPlaced){
+    const cb=document.getElementById('sorter-check-btn');
+    if(cb)cb.style.display='block';
+  }
+}
+
+function checkSorter(){
+  const sd=sorterData[qIdx];
+  const allItems=document.querySelectorAll('.sorter-item');
+  let correct=0;
+  allItems.forEach(item=>{
+    const placedCat=sorterPlaced[item.id];
+    const correctCat=parseInt(item.dataset.correct);
+    if(placedCat===correctCat){
+      item.classList.add('correct-bucket');
+      correct++;
+    } else {
+      item.classList.add('wrong-bucket');
+    }
+  });
+
+  const ratio=correct/allItems.length;
+  if(ratio>=0.8){score++;comboCount++;showCombo(true,comboCount,0);}
+  else{comboCount=0;showCombo(false);}
+
+  const cb=document.getElementById('sorter-check-btn');
+  if(cb)cb.disabled=true;
+  document.getElementById('explanation').classList.add('show');
+  const nb=document.getElementById('next-btn');
+  if(nb)nb.style.display='block';
+}
+
+// ---- RESULT SCREEN ----
+function renderResult(){
+  clearInterval(timerInterval);
+  let pool;
+  if(currentGameMode==='match') pool=matchData;
+  else if(currentGameMode==='slider') pool=sliderData;
+  else if(currentGameMode==='sorter') pool=sorterData;
+  else pool=quizData;
+
+  const total=pool.length;
+  const pct=Math.round(score/total*100);
+  const msg=pct===100?'Превосходно! Мастер финансов!':pct>=67?'Отличный результат! Продолжай в том же духе!':'Стоит повторить материал. Ты справишься!';
+  const trophyIcon=pct===100
+    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 21 12 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 4H4a1 1 0 0 0-1 1v3a4 4 0 0 0 4 4 4 4 0 0 0 4-4V5a1 1 0 0 0-1-1H7z"/><path d="M17 4h3a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4 4 4 0 0 1-4-4V5a1 1 0 0 1 1-1h3z"/><line x1="7" y1="4" x2="17" y2="4"/></svg>'
+    :pct>=67
+    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><circle cx="12" cy="17" r="5"/></svg>'
+    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>';
+  const starFilled='<svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  const starOutline='<svg class="icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  const stars=pct===100?starFilled.repeat(3):pct>=67?starFilled.repeat(2)+starOutline:starFilled+starOutline.repeat(2);
+
+  if(currentUser){
+    const p=getProgress();
+    p.testsDone=(p.testsDone||0)+1;
+    const earned=Math.round(score*20)+totalBonusEarned;
+    p.points=(p.points||0)+earned;
+    progress[currentUser]=p;
+    saveProgress();
+    showToast('+'+earned+' баллов за тест!','gold');
+  }
+
+  const body=document.getElementById('quiz-body');
+  body.innerHTML=`
+    <div class="result-card">
+      <canvas class="confetti-canvas" id="confetti-canvas" width="600" height="400"></canvas>
+      <div class="result-trophy">${trophyIcon}</div>
+      <div class="result-score">${pct}%</div>
+      <div class="result-label">${score} из ${total} правильных ответов</div>
+      <div class="result-stars">${stars}</div>
+      ${totalBonusEarned>0?`<div class="result-bonus"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Бонус за скорость: +${totalBonusEarned} очков</div>`:''}
+      <div class="result-msg">${msg}</div>
+      <button class="quiz-btn primary" onclick="showGameModeSelect()" style="margin-bottom:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg> Другой режим</button>
+      <button class="quiz-btn secondary" onclick="selectGameMode('${currentGameMode}')" style="display:inline-flex;align-items:center;justify-content:center;gap:8px"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Повторить</button>
+      <button class="quiz-btn secondary" onclick="showScreen('learn');setLearnModule(currentModule)" style="margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Вернуться к модулю</button>
+    </div>`;
+
+  if(pct>=67) launchConfetti();
+}
+
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  const colors=['#C9A84C','#F0D98A','#2A7A4B','#0D1B2A','#e74c3c','#3498db'];
+  let pieces=[];
+  for(let i=0;i<80;i++){
+    pieces.push({
+      x:Math.random()*W,y:-10-Math.random()*20,
+      w:8+Math.random()*8,h:10+Math.random()*6,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      rot:Math.random()*360,vx:(Math.random()-0.5)*3,
+      vy:2+Math.random()*3,vr:(Math.random()-0.5)*8
+    });
+  }
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pieces.forEach(p=>{
+      ctx.save();
+      ctx.translate(p.x+p.w/2,p.y+p.h/2);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+      p.vy+=0.08;
+    });
+    frame++;
+    if(frame<120)requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+let chatHistory=[];
+const KB=[
+  {keys:['диверсифика'],ans:`Диверсификация — это принцип «не клади все яйца в одну корзину».\n\nВместо акций одной компании вы распределяете деньги по разным активам: акции нескольких отраслей, облигации, золото, валюта. Если одна компания упадёт — остальные сгладят потери.\n\nНа практике в Казахстане: через Freedom Finance или Jusan Invest можно купить ETF на S&P 500 — и вы сразу получаете долю в 500 крупнейших компаниях США. Это и есть готовая диверсификация за минимальные деньги.`},
+  {keys:['инвестир','вложить деньги','куда вложить'],ans:`Как начать инвестировать в Казахстане — пошагово:\n\n1. Финансовая подушка первее всего — 3–6 месяцев расходов на депозите в Каспи или Халык Банке (14–17% годовых).\n2. Откройте брокерский счёт: Freedom Finance, Jusan Invest или Halyk Finance — всё онлайн, от 15 минут.\n3. Начните с ETF на S&P 500 или широкий рынок — низкие комиссии, автоматическая диверсификация.\n4. Инвестируйте регулярно — даже 10 000 тг в месяц. Сложный процент делает своё дело через 10–20 лет.`},
+  {keys:['инфляц'],ans:`Инфляция — это рост цен, при котором деньги «тают».\n\nЕсли инфляция 8%, то 1 000 000 тг через год купит то, что сегодня стоит 926 000 тг. Деньги под матрасом теряют ценность.\n\nКак защититься в Казахстане:\n• Депозит в банке под 14–17% — перекрывает инфляцию\n• Покупка долларов или евро — страховка от девальвации тенге\n• Инвестиции в акции — исторически обгоняют инфляцию на длинном горизонте\n• Золото — классический защитный актив`},
+  {keys:['бюджет','расходы','доходы','трат'],ans:`Лучший способ управлять деньгами — правило 50/30/20:\n\n• 50% дохода — обязательные нужды: аренда, еда, транспорт, коммунальные\n• 30% — личные желания: кафе, одежда, развлечения\n• 20% — сбережения и инвестиции\n\nНа практике: в приложении Каспи есть раздел «Аналитика» — он автоматически делит ваши расходы по категориям. Посмотрите за последний месяц — часто оказывается, что на кофе и доставку уходит больше, чем казалось.`},
+  {keys:['etf','этф','биржевой фонд'],ans:`ETF (Exchange Traded Fund) — биржевой фонд, который торгуется как обычная акция.\n\nКупив один ETF на S&P 500, вы сразу владеете долями в 500 крупнейших компаниях США: Apple, Microsoft, Amazon, Google и других. Комиссия фонда — 0.03–0.20% в год.\n\nГде купить в Казахстане:\n• Freedom Finance — широкий выбор ETF, мобильное приложение\n• Jusan Invest — удобно для начинающих\n• Halyk Finance — для клиентов Халык Банка\n\nМинимальная сумма — от $1–5. Идеально для долгосрочных накоплений.`},
+];
+
+function getLocalResponse(msg){
+  const m=msg.toLowerCase();
+  if(m.match(/^(привет|здравствуй|салем|hello|hi|добрый)/))
+    return'Привет! Рад помочь <svg class="icon-inline" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>\n\nЗадайте любой вопрос по личным финансам: бюджет, депозиты, инвестиции, кредиты, страхование, налоги, ЕНПФ — отвечу с учётом казахстанских реалий.';
+  for(const item of KB){
+    if(item.keys.some(k=>m.includes(k)))return item.ans;
+  }
+  const topics=['бюджет и расходы','депозиты и вклады','инвестиции и ETF','кредиты и ипотека','ЕНПФ и пенсия','страхование','налоги','финансовая защита от мошенников','регистрация ИП'];
+  return`Хороший вопрос! Уточните немного подробнее — или выберите одну из тем, в которых я разбираюсь лучше всего:\n\n${topics.map(t=>'• '+t).join('\n')}\n\nЗадайте конкретный вопрос, и я дам развёрнутый ответ с примерами в тенге.`;
+}
+
+function addMessage(role,text){
+  const container=document.getElementById('chat-messages');
+  const now=new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'});
+  const div=document.createElement('div');
+  div.className=`msg ${role}`;
+  div.innerHTML=`<div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div><div class="msg-time">${now}</div>`;
+  container.appendChild(div);
+  container.scrollTop=container.scrollHeight;
+}
+
+function showTyping(){
+  const container=document.getElementById('chat-messages');
+  const div=document.createElement('div');
+  div.className='msg ai';div.id='typing-msg';
+  div.innerHTML=`<div class="msg-bubble"><div class="typing-indicator"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div><div class="ai-thinking">FinBot думает...</div>`;
+  container.appendChild(div);
+  container.scrollTop=container.scrollHeight;
+}
+
+function sendMessage(){
+  const input=document.getElementById('chat-input');
+  const text=input.value.trim();
+  if(!text)return;
+  addMessage('user',text);
+  input.value='';
+  showTyping();
+  const delay=800+Math.random()*700;
+  setTimeout(()=>{
+    const t=document.getElementById('typing-msg');
+    if(t)t.remove();
+    addMessage('ai',getLocalResponse(text));
+  },delay);
+}
+
+function sendChip(text){
+  document.getElementById('chat-input').value=text;
+  sendMessage();
+}
+
+function buildProgressScreen(){
+  const p=getProgress();
+  document.getElementById('module-progress-list').innerHTML=modules.map((m,i)=>{
+    const pct=m.topics.length>0?Math.round(m.done.length/m.topics.length*100):0;
+    return`<div class="module-prog-item">
+      <div class="mpi-icon" style="color:#555">${moduleIcons[m.icon]||''}</div>
+      <div class="mpi-info">
+        <div class="mpi-title">${m.title}</div>
+        <div class="mpi-bar"><div class="mpi-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="mpi-pct">${pct}%</div>
+    </div>`;
+  }).join('');
+  const doneModules=modules.filter((_,i)=>(p.modulesDone[i]||[]).length===modules[i].topics.length&&modules[i].topics.length>0).length;
+  const totalTopics=modules.reduce((s,m)=>s+m.topics.length,0);
+  const doneTopics=modules.reduce((s,m)=>s+m.done.length,0);
+  const totalPct=Math.round(doneTopics/totalTopics*100);
+  document.getElementById('prog-points').textContent=p.points||0;
+  document.getElementById('prog-pct').textContent=totalPct+'%';
+  document.getElementById('prog-tests').textContent=p.testsDone||0;
+  const achIcons = {
+    step: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg>`,
+    trophy: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 21 12 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 4H4a1 1 0 0 0-1 1v3a4 4 0 0 0 4 4 4 4 0 0 0 4-4V5a1 1 0 0 0-1-1H7z"/><path d="M17 4h3a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4 4 4 0 0 1-4-4V5a1 1 0 0 1 1-1h3z"/><line x1="7" y1="4" x2="17" y2="4"/></svg>`,
+    fire: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+    gem: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>`,
+    star: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    target: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+  };
+  const achs=[
+    {icon:'step',title:'Первый шаг',desc:'Пройден первый урок',unlocked:doneTopics>=1},
+    {icon:'trophy',title:'Отличник',desc:'100% в тесте',unlocked:(p.testsDone||0)>=1},
+    {icon:'fire',title:'7 дней подряд',desc:'Серия занятий',unlocked:(p.streak||0)>=7},
+    {icon:'gem',title:'Эксперт',desc:'Все 12 модулей',unlocked:doneModules>=12},
+    {icon:'star',title:'Инвестор',desc:'Модуль инвестиций',unlocked:(p.modulesDone&&p.modulesDone[2]&&p.modulesDone[2].length===modules[2].topics.length)||false},
+    {icon:'target',title:'Снайпер',desc:'5 тестов сдано',unlocked:(p.testsDone||0)>=5},
+  ];
+  document.getElementById('achievements-grid').innerHTML=achs.map(a=>`
+    <div class="achievement ${a.unlocked?'':'locked'}">
+      <div class="ach-icon" style="color:var(--gold-dark)">${achIcons[a.icon]}</div>
+      <div class="ach-title">${a.title}</div>
+      <div class="ach-desc">${a.desc}</div>
+    </div>`).join('');
+}
+
+function buildProfileScreen(){
+  if(!currentUser)return;
+  const p=getProgress();
+  const name=users[currentUser].name;
+  const initials=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('profile-avatar-big').textContent=initials;
+  document.getElementById('profile-name-big').textContent=name;
+  document.getElementById('profile-email-display').textContent=currentUser;
+  const doneModules=modules.filter((_,i)=>(p.modulesDone[i]||[]).length===modules[i].topics.length&&modules[i].topics.length>0).length;
+  document.getElementById('p-stat-points').textContent=p.points||0;
+  document.getElementById('p-stat-modules').textContent=doneModules;
+  document.getElementById('p-stat-tests').textContent=p.testsDone||0;
+}
+
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.innerHTML=msg;
+  t.className='toast'+(type==='gold'?' gold':'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ===== DB STATUS INDICATOR =====
+function showDbStatus(msg){
+  let el=document.getElementById('db-status-bar');
+  if(!el){
+    el=document.createElement('div');
+    el.id='db-status-bar';
+    el.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--gold);padding:8px 20px;border-radius:100px;font-size:13px;font-weight:500;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);display:flex;align-items:center;gap:8px;';
+    el.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span id="db-status-text"></span>';
+    document.body.appendChild(el);
+    if(!document.getElementById('db-spin-style')){
+      const s=document.createElement('style');
+      s.id='db-spin-style';
+      s.textContent='@keyframes spin{to{transform:rotate(360deg)}}';
+      document.head.appendChild(s);
+    }
+  }
+  document.getElementById('db-status-text').textContent=msg;
+  el.style.display='flex';
+}
+function hideDbStatus(){
+  const el=document.getElementById('db-status-bar');
+  if(el) el.style.display='none';
+}
+
+(async function init(){
+  showDbStatus('Загружаем данные...');
+  const saved=localStorage.getItem('finlit_current');
+  if(saved){
+    await dbLoadUsers();
+    if(users[saved]){
+      currentUser=saved;
+      await dbLoadProgress(saved);
+      hideDbStatus();
+      loadModuleProgress();
+      afterLogin(users[saved].name);
+      return;
+    }
+  }
+  hideDbStatus();
+  showScreen('landing');
+})();
+</script>
+</body>
+</html>
